@@ -543,34 +543,25 @@ export const projectConfig: ProjectConfig = {
 
   animationVideos: {
     title: "3D WALKTHROUGHS & VIRTUAL CINEMA",
-    subtitle: "Explore high-definition 3D architectural renders and virtual tours of upcoming developments.",
+    subtitle: "Explore high-definition architectural walkthroughs and flat tours presented by Rudra Real Estate.",
     videos: [
       {
-        id: "video-ultra-luxury",
-        title: "Ultra-Luxury Sky Mansion Interior",
-        tag: "INTERIOR 3D TOUR",
-        youtubeId: "TZbnTChYqx0",
+        id: "video-sample-flat-1",
+        title: "Sample Flat",
+        tag: "PROJECT VIRTUAL TOUR",
+        videoUrl: "/videos/sample-flat-1.mp4",
         posterUrl:
           "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85",
-        duration: "3:40",
+        duration: "0:43",
       },
       {
-        id: "video-amenities-tour",
-        title: "Modern Architectural Walkthrough",
-        tag: "PROJECT VIRTUAL TOUR",
-        youtubeId: "pkWz1l2WdcY",
+        id: "video-sample-flat-2",
+        title: "Sample Flat 2 Kharadi",
+        tag: "FLAT SHOWCASED",
+        videoUrl: "/videos/sample-flat-2-kharadi.mp4",
         posterUrl:
           "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=85",
-        duration: "2:30",
-      },
-      {
-        id: "video-skyline-cinema",
-        title: "Sky Penthouse & Observatory Deck",
-        tag: "PENTHOUSE TOUR",
-        youtubeId: "XtuJBAo0BJA",
-        posterUrl:
-          "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=85",
-        duration: "1:55",
+        duration: "0:42",
       },
     ],
   },

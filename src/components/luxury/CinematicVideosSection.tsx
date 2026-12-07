@@ -139,6 +139,7 @@ export default function CinematicVideosSection({ onOpenEnquiry }: CinematicVideo
                 muted={isMuted}
                 loop
                 playsInline
+                preload="auto"
                 controls
                 onLoadedMetadata={(e) => {
                   const vid = e.currentTarget;
