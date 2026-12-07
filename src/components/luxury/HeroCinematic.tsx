@@ -7,8 +7,6 @@ import {
   HardHat,
   ShieldCheck,
   Building,
-  Layers,
-  Plane,
   ArrowRight,
   ChevronDown,
   Volume2,

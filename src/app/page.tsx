@@ -20,10 +20,10 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="bg-[#040B18] text-[#FAF8F5] min-h-screen selection:bg-[#C59B27] selection:text-[#040B18]">
-      {/* 1. Cinematic Ambient Hero: 4K Drone Loop, Editorial Headline & Quick Actions */}
+      {/* 1. Cinematic Ambient Hero: 4K Drone Loop, Your Dream Our Priority & Quick Actions */}
       <HeroCinematic />
 
-      {/* 2. Curated & Live Admin Under-Construction Developments (Photos, 3D Videos & Specs) */}
+      {/* 2. Curated & Live Admin Under-Construction Developments */}
       <UnderConstructionPortfolio />
 
       {/* 3. About Rudra Real Estate, Founder Nagesh Ghadge, Developer Awards & MahaRERA Credentials */}
