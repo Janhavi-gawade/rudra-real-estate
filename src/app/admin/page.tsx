@@ -23,16 +23,36 @@ import {
   ExternalLink,
   ShieldCheck,
   X,
+  Film,
 } from 'lucide-react';
 import { PropertyItem, EnquiryItem } from '@/types';
 import { formatPrice, formatArea, buildWhatsAppUrl, buildCallUrl, formatDate } from '@/lib/utils';
 
+interface AdminCinemaVideo {
+  id: string;
+  title: string;
+  tag: string;
+  youtubeId?: string | null;
+  videoUrl?: string | null;
+  duration: string;
+}
+
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<'properties' | 'enquiries'>('properties');
+  const [activeTab, setActiveTab] = useState<'properties' | 'enquiries' | 'cinema'>('properties');
   const [properties, setProperties] = useState<PropertyItem[]>([]);
   const [enquiries, setEnquiries] = useState<EnquiryItem[]>([]);
+  const [cinemaVideos, setCinemaVideos] = useState<AdminCinemaVideo[]>([]);
   const [loading, setLoading] = useState(true);
+
+  const [newVideo, setNewVideo] = useState({
+    title: '',
+    tag: 'PROJECT VIRTUAL TOUR',
+    videoInput: '',
+    duration: '2:00',
+  });
+  const [uploadingVideoFile, setUploadingVideoFile] = useState(false);
+  const [savingCinemaVideo, setSavingCinemaVideo] = useState(false);
 
   // Search & Filter in admin
   const [propertySearch, setPropertySearch] = useState('');
@@ -99,6 +119,16 @@ export default function AdminDashboardPage() {
         }
       } catch (eErr) {
         console.error('Failed to load enquiries:', eErr);
+      }
+
+      try {
+        const vidRes = await fetch('/api/cinema-videos');
+        if (vidRes.ok) {
+          const vidData = await vidRes.json();
+          setCinemaVideos(vidData.videos || []);
+        }
+      } catch (vErr) {
+        console.error('Failed to load cinema videos:', vErr);
       }
     } catch (err) {
       console.error('Admin authentication error:', err);
@@ -223,6 +253,75 @@ export default function AdminDashboardPage() {
       );
     } catch (e) {
       alert('Failed to update status');
+    }
+  };
+
+  // Upload local MP4/WebM video file for 3D Cinema
+  const handleCinemaVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploadingVideoFile(true);
+    const formData = new FormData();
+    formData.append('files', file);
+
+    try {
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      if (data.urls?.[0]) {
+        setNewVideo((prev) => ({ ...prev, videoInput: data.urls[0] }));
+      }
+    } catch (err) {
+      alert('Failed to upload video file');
+    } finally {
+      setUploadingVideoFile(false);
+    }
+  };
+
+  // Save Cinema Video to Database
+  const handleAddCinemaVideo = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newVideo.title.trim() || !newVideo.videoInput.trim()) {
+      alert('Please provide a video title and upload a video or enter a video URL/path.');
+      return;
+    }
+
+    setSavingCinemaVideo(true);
+    try {
+      const res = await fetch('/api/cinema-videos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newVideo),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to save video');
+      setCinemaVideos((prev) => [...prev, data.video]);
+      setNewVideo({
+        title: '',
+        tag: 'PROJECT VIRTUAL TOUR',
+        videoInput: '',
+        duration: '2:00',
+      });
+    } catch (err: any) {
+      alert(err.message || 'Failed to add cinema video');
+    } finally {
+      setSavingCinemaVideo(false);
+    }
+  };
+
+  // Delete Cinema Video
+  const handleDeleteCinemaVideo = async (id: string) => {
+    if (!confirm('Remove this video from the 3D Cinema section?')) return;
+    try {
+      const res = await fetch(`/api/cinema-videos/${id}`, { method: 'DELETE' });
+      if (res.ok) {
+        setCinemaVideos((prev) => prev.filter((v) => v.id !== id));
+      }
+    } catch (e) {
+      alert('Failed to delete cinema video');
     }
   };
 
@@ -359,6 +458,17 @@ export default function AdminDashboardPage() {
                   {newLeads} new
                 </span>
               )}
+            </button>
+            <button
+              onClick={() => setActiveTab('cinema')}
+              className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center space-x-2 cursor-pointer ${
+                activeTab === 'cinema'
+                  ? 'bg-gradient-to-r from-[#C59B27] to-[#E0B345] text-[#050E21] shadow-lg'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Film className="w-4 h-4" />
+              <span>3D Cinema Videos ({cinemaVideos.length})</span>
             </button>
           </div>
 
@@ -589,6 +699,159 @@ export default function AdminDashboardPage() {
                     ))}
                 </tbody>
               </table>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: 3D CINEMA VIDEOS MANAGER */}
+        {activeTab === 'cinema' && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Add Custom Video Form */}
+            <div className="lg:col-span-5 bg-[#08183A] rounded-2xl border border-[#0D224D] p-6 space-y-4">
+              <div>
+                <h2 className="text-base font-bold font-serif text-white flex items-center space-x-2">
+                  <Film className="w-4 h-4 text-[#C59B27]" />
+                  <span>Add Your Own Cinema Video</span>
+                </h2>
+                <p className="text-xs text-slate-400 mt-1">
+                  Upload an MP4/MOV video file or enter a direct video path/URL (e.g. /videos/tour1.mp4). No YouTube required.
+                </p>
+              </div>
+
+              <form onSubmit={handleAddCinemaVideo} className="space-y-4 text-xs">
+                <div>
+                  <label className="block text-slate-300 font-semibold mb-1">Video Title *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Sample Flat Walkthrough — Pune East"
+                    value={newVideo.title}
+                    onChange={(e) => setNewVideo({ ...newVideo, title: e.target.value })}
+                    className="w-full px-3 py-2 bg-[#050E21] border border-slate-700 rounded-xl outline-none focus:ring-1 focus:ring-[#C59B27]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-slate-300 font-semibold mb-1">Badge Tag</label>
+                    <input
+                      type="text"
+                      placeholder="PROJECT VIRTUAL TOUR"
+                      value={newVideo.tag}
+                      onChange={(e) => setNewVideo({ ...newVideo, tag: e.target.value })}
+                      className="w-full px-3 py-2 bg-[#050E21] border border-slate-700 rounded-xl outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-300 font-semibold mb-1">Duration</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. 1:45"
+                      value={newVideo.duration}
+                      onChange={(e) => setNewVideo({ ...newVideo, duration: e.target.value })}
+                      className="w-full px-3 py-2 bg-[#050E21] border border-slate-700 rounded-xl outline-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Upload Local MP4 Video File */}
+                <div className="p-3.5 rounded-xl bg-[#050E21] border border-slate-700 space-y-2">
+                  <label className="block text-slate-300 font-semibold">
+                    Option A: Upload Video File (.mp4 / .mov / .webm)
+                  </label>
+                  <input
+                    type="file"
+                    accept="video/mp4,video/webm,video/quicktime,video/*"
+                    onChange={handleCinemaVideoUpload}
+                    className="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#C59B27] file:text-[#050E21] cursor-pointer"
+                  />
+                  {uploadingVideoFile && (
+                    <p className="text-[11px] text-[#EAD07C]">Uploading video file...</p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-slate-300 font-semibold mb-1">
+                    Option B: Direct Video Path or Hosted URL *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="/videos/my-video-1.mp4 or https://.../video.mp4"
+                    value={newVideo.videoInput}
+                    onChange={(e) => setNewVideo({ ...newVideo, videoInput: e.target.value })}
+                    className="w-full px-3 py-2 bg-[#050E21] border border-slate-700 rounded-xl outline-none font-mono"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={savingCinemaVideo}
+                  className="w-full py-3 rounded-xl font-bold text-xs text-[#050E21] bg-gradient-to-r from-[#C59B27] via-[#E0B345] to-[#B2881E] hover:brightness-110 shadow-lg cursor-pointer"
+                >
+                  {savingCinemaVideo ? 'Publishing Video...' : 'Add to 3D Cinema Section'}
+                </button>
+              </form>
+            </div>
+
+            {/* Active Videos List */}
+            <div className="lg:col-span-7 bg-[#08183A] rounded-2xl border border-[#0D224D] p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-[#0D224D] pb-3">
+                <div>
+                  <h3 className="text-base font-bold font-serif text-white">
+                    Published Cinema Videos ({cinemaVideos.length})
+                  </h3>
+                  <p className="text-[11px] text-slate-400">
+                    When custom videos are added here, they automatically replace the default placeholders on the live homepage.
+                  </p>
+                </div>
+                <Link
+                  href="/#cinematic-videos"
+                  target="_blank"
+                  className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-[#EAD07C] flex items-center space-x-1"
+                >
+                  <span>View Section</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              {cinemaVideos.length === 0 ? (
+                <div className="p-8 text-center text-xs text-slate-400 border border-dashed border-slate-700 rounded-xl">
+                  No custom videos added yet. Currently showing default fallback tours. Add your 2 videos using the form on the left.
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {cinemaVideos.map((vid, idx) => (
+                    <div
+                      key={vid.id}
+                      className="p-4 rounded-xl bg-[#050E21] border border-slate-700/80 flex items-center justify-between gap-4"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center space-x-2 text-[10px] font-mono text-[#C59B27] mb-1">
+                          <span>TOUR 0{idx + 1}</span>
+                          <span>•</span>
+                          <span>{vid.tag}</span>
+                          <span>•</span>
+                          <span>{vid.duration}</span>
+                        </div>
+                        <h4 className="text-sm font-bold text-white truncate">{vid.title}</h4>
+                        <p className="text-[11px] text-slate-400 font-mono truncate mt-0.5">
+                          {vid.videoUrl || `YouTube ID: ${vid.youtubeId}`}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteCinemaVideo(vid.id)}
+                        className="p-2 rounded-lg bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800 shrink-0 cursor-pointer"
+                        title="Remove Video"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}

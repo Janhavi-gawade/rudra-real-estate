@@ -108,26 +108,26 @@ export default function AmbientSoundscape() {
       type="button"
       onClick={toggleSound}
       title={isPlaying ? 'Mute Ambient Soundscape' : 'Play Riverfront Soundscape'}
-      className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 hover:border-[#C59B27]/50 text-slate-300 hover:text-white transition-all text-xs shadow-md group"
+      className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 hover:border-[#C59B27]/50 text-slate-200 hover:text-white transition-all text-xs shadow-md group whitespace-nowrap shrink-0"
       aria-label={isPlaying ? 'Mute ambient sound' : 'Enable ambient sound'}
     >
       {isPlaying ? (
         <>
-          <div className="flex items-end space-x-0.5 h-3 w-3.5">
+          <div className="flex items-end space-x-0.5 h-3 w-3.5 shrink-0">
             <span className="w-0.5 bg-[#EAD07C] animate-pulse h-full" />
             <span className="w-0.5 bg-[#EAD07C] animate-ping h-2/3" />
             <span className="w-0.5 bg-[#EAD07C] animate-pulse h-4/5" />
             <span className="w-0.5 bg-[#EAD07C] animate-bounce h-1/2" />
           </div>
-          <span className="text-[10px] tracking-wider uppercase text-[#EAD07C] font-medium hidden sm:inline">
-            River Ambience
+          <span className="text-[11px] tracking-wider uppercase text-[#EAD07C] font-semibold hidden sm:inline whitespace-nowrap">
+            Sound On
           </span>
         </>
       ) : (
         <>
-          <VolumeX className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#EAD07C] transition-colors" />
-          <span className="text-[10px] tracking-wider uppercase text-slate-400 group-hover:text-slate-200 hidden sm:inline">
-            Sound: Off
+          <VolumeX className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#EAD07C] transition-colors shrink-0" />
+          <span className="text-[11px] tracking-wider uppercase text-slate-300 group-hover:text-white hidden sm:inline whitespace-nowrap">
+            Sound Off
           </span>
         </>
       )}

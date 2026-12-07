@@ -119,3 +119,14 @@ model Testimonial {
   sortOrder   Int      @default(0)
   createdAt   DateTime @default(now())
 }
+
+model CinemaVideo {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  title     String
+  tag       String   @default("3D VIRTUAL TOUR")
+  youtubeId String?
+  videoUrl  String?
+  duration  String   @default("2:00")
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}

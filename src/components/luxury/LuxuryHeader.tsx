@@ -49,12 +49,12 @@ export default function LuxuryHeader({ onOpenEnquiry }: LuxuryHeaderProps) {
           : 'bg-transparent py-3 sm:py-5'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-8">
-        <div className="flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-4">
           {/* Logo Container */}
-          <Link href="/" className="flex items-center space-x-2.5 group min-w-0">
+          <Link href="/" className="flex items-center space-x-2.5 group shrink-0">
             {identity.logo.showEmblem && (
-              <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden border border-[#C59B27]/40 bg-white p-0.5 shrink-0 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative w-9 h-9 rounded-lg overflow-hidden border border-[#C59B27]/40 bg-white p-0.5 shrink-0 transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src={identity.logo.src}
                   alt={identity.logo.alt}
@@ -65,24 +65,24 @@ export default function LuxuryHeader({ onOpenEnquiry }: LuxuryHeaderProps) {
                 />
               </div>
             )}
-            <div className="flex flex-col min-w-0">
-              <span className="text-base sm:text-lg font-serif font-medium tracking-wider text-white truncate max-w-[200px] sm:max-w-none">
+            <div className="flex flex-col">
+              <span className="text-base sm:text-lg font-serif font-medium tracking-wider text-white whitespace-nowrap">
                 {identity.projectName}
               </span>
-              <span className="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-amber-300 font-semibold flex items-center space-x-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-                <span>Luxury Real Estate Brokerage</span>
+              <span className="text-[10px] sm:text-xs uppercase tracking-[0.14em] text-amber-300 font-semibold flex items-center space-x-1 whitespace-nowrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0" />
+                <span>Luxury Real Estate</span>
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-6">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 shrink-0">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-xs sm:text-sm uppercase tracking-wider font-medium text-slate-200 hover:text-[#EAD07C] transition-colors"
+                className="text-xs xl:text-sm uppercase tracking-wider font-medium text-slate-200 hover:text-[#EAD07C] transition-colors whitespace-nowrap"
               >
                 {link.label}
               </a>
@@ -90,23 +90,23 @@ export default function LuxuryHeader({ onOpenEnquiry }: LuxuryHeaderProps) {
           </nav>
 
           {/* Action CTAs */}
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <AmbientSoundscape />
 
             <a
               href={`tel:+91${contact.phone}`}
-              className="hidden xl:flex items-center space-x-1.5 text-sm text-slate-200 hover:text-white transition-colors"
+              className="hidden 2xl:flex items-center space-x-1.5 text-sm text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
-              <Phone className="w-4 h-4 text-[#C59B27]" />
+              <Phone className="w-4 h-4 text-[#C59B27] shrink-0" />
               <span>{contact.displayPhone}</span>
             </a>
 
             <button
               type="button"
               onClick={handleEnquiryClick}
-              className="hidden sm:flex px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm tracking-wider uppercase text-[#040B18] gold-shimmer-btn shadow-md shadow-[#C59B27]/25 transition-all hover:scale-105 active:scale-95 items-center space-x-1.5"
+              className="hidden sm:flex px-4 xl:px-5 py-2.5 rounded-full font-bold text-xs xl:text-sm tracking-wider uppercase text-[#040B18] gold-shimmer-btn shadow-md shadow-[#C59B27]/25 transition-all hover:scale-105 active:scale-95 items-center space-x-1.5 whitespace-nowrap shrink-0"
             >
-              <Sparkles className="w-4 h-4 text-[#040B18]" />
+              <Sparkles className="w-4 h-4 text-[#040B18] shrink-0" />
               <span>Register</span>
             </button>
 

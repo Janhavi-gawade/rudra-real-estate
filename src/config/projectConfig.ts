@@ -78,7 +78,8 @@ export interface ProjectConfig {
       id: string;
       title: string;
       tag: string;
-      youtubeId: string;
+      youtubeId?: string;
+      videoUrl?: string;
       posterUrl: string;
       duration: string;
     }[];
