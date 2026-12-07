@@ -61,11 +61,6 @@ export default function LuxuryFooter() {
                 </a>
               </li>
               <li>
-                <a href="#tower-elevation" className="hover:text-[#EAD07C] transition-colors">
-                  3D Skyscraper HUD &amp; Drone View
-                </a>
-              </li>
-              <li>
                 <a href="#about-broker" className="hover:text-[#EAD07C] transition-colors">
                   About Founder &amp; Awards
                 </a>

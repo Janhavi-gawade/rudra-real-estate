@@ -2,7 +2,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import HeroCinematic from '@/components/luxury/HeroCinematic';
 import UnderConstructionPortfolio from '@/components/luxury/UnderConstructionPortfolio';
-import TowerElevationVisualizer from '@/components/luxury/TowerElevationVisualizer';
 import AboutBrokerSection from '@/components/luxury/AboutBrokerSection';
 import CinematicVideosSection from '@/components/luxury/CinematicVideosSection';
 import LocationSection from '@/components/luxury/LocationSection';
@@ -27,16 +26,13 @@ export default function HomePage() {
       {/* 2. Curated & Live Admin Under-Construction Developments (Photos, 3D Videos & Specs) */}
       <UnderConstructionPortfolio />
 
-      {/* 3. Interactive 3D Skyscraper HUD & Drone Balcony Altitude Simulator */}
-      <TowerElevationVisualizer />
-
-      {/* 4. About Rudra Real Estate, Founder Nagesh Ghadge, Developer Awards & MahaRERA Credentials */}
+      {/* 3. About Rudra Real Estate, Founder Nagesh Ghadge, Developer Awards & MahaRERA Credentials */}
       <AboutBrokerSection />
 
-      {/* 5. 3D Architectural Cinema & Virtual Walkthroughs */}
+      {/* 4. 3D Architectural Cinema & Virtual Walkthroughs */}
       <CinematicVideosSection />
 
-      {/* 6. Prime Investment Corridors & Advisory Desk */}
+      {/* 5. Prime Investment Corridors & Advisory Desk */}
       <LocationSection />
     </div>
   );

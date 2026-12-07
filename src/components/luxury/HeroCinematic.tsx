@@ -89,7 +89,7 @@ export default function HeroCinematic({ onOpenEnquiry }: HeroCinematicProps) {
 
         {/* High-Impact Editorial Headline */}
         <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal font-serif text-white tracking-tight leading-[1.08] mb-5 sm:mb-6 max-w-5xl animate-cinematic-reveal hero-stagger-3">
-          The Skyline Was Designed First.
+          Your Dream, Our Priority.
         </h1>
 
         {/* Subheadline */}
@@ -101,29 +101,29 @@ export default function HeroCinematic({ onOpenEnquiry }: HeroCinematicProps) {
         <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8 sm:mb-10 animate-cinematic-reveal hero-stagger-4">
           <button
             type="button"
-            onClick={() => scrollToSection('tower-elevation')}
-            className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#00F2FE]/55 text-[#4FACFE] text-xs sm:text-sm font-mono font-medium tracking-wide transition-all flex items-center space-x-2 hover:scale-105 shadow-md"
-          >
-            <Building className="w-4 h-4 text-[#00F2FE]" />
-            <span>3D Tower Telemetry HUD</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollToSection('tower-elevation')}
-            className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#4FACFE]/55 text-[#7AC5FF] text-xs sm:text-sm font-mono font-medium tracking-wide transition-all flex items-center space-x-2 hover:scale-105 shadow-md"
-          >
-            <Plane className="w-4 h-4 text-[#4FACFE]" />
-            <span>Drone Balcony Altitude Simulator</span>
-          </button>
-
-          <button
-            type="button"
             onClick={() => scrollToSection('under-construction-portfolio')}
             className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#C59B27]/60 text-[#EAD07C] text-xs sm:text-sm font-mono font-medium tracking-wide transition-all flex items-center space-x-2 hover:scale-105 shadow-md"
           >
             <Building className="w-4 h-4 text-[#C59B27]" />
             <span>Explore Projects &amp; Videos</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollToSection('about-broker')}
+            className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-emerald-400/50 text-emerald-300 text-xs sm:text-sm font-mono font-medium tracking-wide transition-all flex items-center space-x-2 hover:scale-105 shadow-md"
+          >
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span>Founder &amp; MahaRERA Awards</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollToSection('cinematic-videos')}
+            className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#00F2FE]/55 text-[#4FACFE] text-xs sm:text-sm font-mono font-medium tracking-wide transition-all flex items-center space-x-2 hover:scale-105 shadow-md"
+          >
+            <HardHat className="w-4 h-4 text-[#00F2FE]" />
+            <span>3D Virtual Cinema</span>
           </button>
         </div>
 
@@ -131,10 +131,10 @@ export default function HeroCinematic({ onOpenEnquiry }: HeroCinematicProps) {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 w-full sm:w-auto animate-cinematic-reveal hero-stagger-5 max-w-xs sm:max-w-none mb-10 sm:mb-12">
           <button
             type="button"
-            onClick={() => scrollToSection('tower-elevation')}
+            onClick={() => scrollToSection('under-construction-portfolio')}
             className="w-full sm:w-auto px-8 py-4 rounded-full font-bold text-xs sm:text-sm tracking-widest uppercase text-[#040B18] gold-shimmer-btn shadow-2xl shadow-[#C59B27]/30 transition-all hover:scale-105 active:scale-95 flex items-center justify-center space-x-2"
           >
-            <span>Launch 3D Skyscraper HUD</span>
+            <span>Explore Under-Construction Projects</span>
             <ArrowRight className="w-4 h-4" />
           </button>
 
@@ -196,11 +196,11 @@ export default function HeroCinematic({ onOpenEnquiry }: HeroCinematicProps) {
       {/* 4. Subtle Animated Scroll Indicator */}
       <button
         type="button"
-        onClick={() => scrollToSection('tower-elevation')}
-        className="absolute bottom-3 sm:bottom-5 z-10 flex flex-col items-center space-y-1.5 text-[10px] tracking-[0.25em] uppercase text-slate-400 hover:text-[#EAD07C] transition-colors focus:outline-none"
-        aria-label="Scroll to 3D elevation"
+        onClick={() => scrollToSection('under-construction-portfolio')}
+        className="absolute bottom-3 sm:bottom-5 z-10 flex flex-col items-center space-y-1.5 text-xs tracking-[0.25em] uppercase text-slate-300 hover:text-[#EAD07C] transition-colors focus:outline-none"
+        aria-label="Scroll to under-construction projects"
       >
-        <span className="font-light">EXPLORE ELEVATION</span>
+        <span className="font-medium">EXPLORE PROJECTS</span>
         <ChevronDown className="w-4 h-4 text-[#C59B27] animate-bounce" />
       </button>
     </section>

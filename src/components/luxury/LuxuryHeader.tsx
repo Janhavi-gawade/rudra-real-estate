@@ -36,7 +36,6 @@ export default function LuxuryHeader({ onOpenEnquiry }: LuxuryHeaderProps) {
 
   const navLinks = [
     { label: 'Projects', href: '#under-construction-portfolio' },
-    { label: '3D Tower HUD', href: '#tower-elevation' },
     { label: 'About & Awards', href: '#about-broker' },
     { label: '3D Cinema', href: '#cinematic-videos' },
     { label: 'Corridors', href: '#project-location' },
