@@ -45,17 +45,17 @@ export default function CinematicVideosSection({ onOpenEnquiry }: CinematicVideo
 
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
         {/* Section Header */}
-        <div className={`text-center max-w-2xl mx-auto mb-8 sm:mb-12 reveal-fade-up ${isVisible ? 'is-visible' : ''}`}>
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#C59B27]/10 border border-[#C59B27]/30 text-[#EAD07C] text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase mb-3 sm:mb-4">
-            <Film className="w-3.5 h-3.5 text-[#C59B27]" />
+        <div className={`text-center max-w-3xl mx-auto mb-8 sm:mb-12 reveal-fade-up ${isVisible ? 'is-visible' : ''}`}>
+          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-[#C59B27]/15 border border-[#C59B27]/40 text-[#EAD07C] text-xs sm:text-sm font-semibold tracking-widest uppercase mb-4">
+            <Film className="w-4 h-4 text-[#C59B27]" />
             <span>3D ARCHITECTURAL CINEMA</span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light font-serif text-white tracking-tight mb-2 sm:mb-3">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-normal font-serif text-white tracking-tight mb-3 sm:mb-4">
             {animationVideos.title}
           </h2>
 
-          <p className="text-xs sm:text-base text-slate-300/80 font-light leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-200 font-normal leading-relaxed">
             {animationVideos.subtitle}
           </p>
         </div>

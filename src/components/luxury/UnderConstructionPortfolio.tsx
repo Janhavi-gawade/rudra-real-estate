@@ -66,7 +66,7 @@ function mapDbPropertyToProject(prop: any) {
     typology: `${prop.bhk ? `${prop.bhk} BHK ` : ''}${prop.propertyType || 'Luxury Residence'} (${prop.carpetArea || 1200} sq.ft)`,
     possession: prop.possessionDate || prop.possessionStatus || 'Upcoming 2027',
     priceStarting: priceStarting ? `${priceStarting}*` : 'Price On Request',
-    reraNumber: prop.reraNumber || 'P52100038912',
+    reraNumber: prop.reraNumber || 'A52100010561',
     imageUrl,
     youtubeId: prop.videoUrl || 'peTnFrq3oEA',
     description:
@@ -180,30 +180,30 @@ export default function UnderConstructionPortfolio({ onOpenEnquiry }: UnderConst
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
         {/* Section Header */}
         <div className={`text-center max-w-3xl mx-auto mb-10 sm:mb-12 reveal-fade-up ${isVisible ? 'is-visible' : ''}`}>
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase mb-3 sm:mb-4">
-            <HardHat className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
+          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-4">
+            <HardHat className="w-4 h-4 text-amber-400 animate-pulse" />
             <span>{underConstructionPortfolio.badge}</span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light font-serif text-white tracking-tight mb-2 sm:mb-3">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-normal font-serif text-white tracking-tight mb-3 sm:mb-4">
             {underConstructionPortfolio.title}
           </h2>
 
-          <p className="text-xs sm:text-base text-slate-300/80 font-light leading-relaxed mb-6 sm:mb-8">
+          <p className="text-base sm:text-lg text-slate-200 font-normal leading-relaxed mb-6 sm:mb-8">
             Click on any development to inspect multiple high-res photos, 3D video walkthroughs, and live structural telemetry one at a time.
           </p>
 
           {/* Corridor Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             {corridors.map((corridor) => (
               <button
                 key={corridor}
                 type="button"
                 onClick={() => setSelectedCorridor(corridor)}
-                className={`px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-wider transition-all duration-300 ${
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 ${
                   selectedCorridor === corridor
                     ? 'bg-[#C59B27] text-[#040B18] font-bold shadow-lg shadow-[#C59B27]/30'
-                    : 'bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 border border-white/10'
+                    : 'bg-white/10 text-slate-200 hover:text-white hover:bg-white/15 border border-white/15'
                 }`}
               >
                 {corridor}
@@ -220,14 +220,14 @@ export default function UnderConstructionPortfolio({ onOpenEnquiry }: UnderConst
               className={`rounded-3xl overflow-hidden bg-[#061024] border transition-all duration-300 flex flex-col group ${
                 proj.isFlagship
                   ? 'border-[#C59B27]/60 shadow-2xl ring-1 ring-[#C59B27]/30'
-                  : 'border-white/10 hover:border-[#C59B27]/40'
+                  : 'border-white/15 hover:border-[#C59B27]/50'
               } reveal-fade-up ${isVisible ? 'is-visible' : ''}`}
               style={{ transitionDelay: `${idx * 60}ms` }}
             >
               {/* Image Frame with Quick Explore Overlay */}
               <div
                 onClick={() => openExplorerForProject(proj.id)}
-                className="relative h-56 sm:h-64 w-full overflow-hidden cursor-pointer"
+                className="relative h-60 sm:h-64 w-full overflow-hidden cursor-pointer"
               >
                 <Image
                   src={proj.imageUrl}
@@ -236,32 +236,32 @@ export default function UnderConstructionPortfolio({ onOpenEnquiry }: UnderConst
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#061024] via-[#061024]/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#061024] via-[#061024]/45 to-transparent" />
 
                 {/* Under Construction Status Badge */}
-                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-amber-500/40 text-amber-300 text-[10px] font-semibold uppercase tracking-wider flex items-center space-x-1.5 shadow-lg">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
+                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/85 backdrop-blur-md border border-amber-500/45 text-amber-200 text-xs font-semibold uppercase tracking-wider flex items-center space-x-1.5 shadow-lg">
+                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
                   <span>UNDER CONSTRUCTION</span>
                 </div>
 
-                <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur-md border border-[#C59B27]/50 text-[#EAD07C] text-[9px] font-bold uppercase tracking-wider">
+                <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#C59B27]/55 text-[#EAD07C] text-[11px] font-bold uppercase tracking-wider">
                   0% BROKERAGE
                 </div>
 
                 {/* Center Hover Pill to Prompt Viewing Photos & Video */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-[2px]">
-                  <span className="px-4 py-2 rounded-full bg-[#C59B27] text-[#040B18] text-xs font-bold uppercase tracking-wider flex items-center space-x-1.5 shadow-2xl scale-95 group-hover:scale-100 transition-transform">
-                    <Eye className="w-3.5 h-3.5" />
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/45 backdrop-blur-[2px]">
+                  <span className="px-5 py-2.5 rounded-full bg-[#C59B27] text-[#040B18] text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center space-x-2 shadow-2xl scale-95 group-hover:scale-100 transition-transform">
+                    <Eye className="w-4 h-4" />
                     <span>Explore Photos &amp; Video</span>
                   </span>
                 </div>
 
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
-                  <span className="flex items-center text-slate-300 font-light text-[11px] truncate max-w-[180px]">
-                    <MapPin className="w-3 h-3 text-[#C59B27] mr-1 shrink-0" />
+                <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-sm text-white gap-2">
+                  <span className="flex items-center text-slate-200 font-normal text-xs sm:text-sm truncate max-w-[190px]">
+                    <MapPin className="w-3.5 h-3.5 text-[#C59B27] mr-1 shrink-0" />
                     <span className="truncate">{proj.location}</span>
                   </span>
-                  <span className="font-serif text-[#EAD07C] text-sm shrink-0 font-medium">
+                  <span className="font-serif text-[#EAD07C] text-base sm:text-lg shrink-0 font-semibold">
                     {proj.priceStarting}
                   </span>
                 </div>
@@ -274,31 +274,31 @@ export default function UnderConstructionPortfolio({ onOpenEnquiry }: UnderConst
                     onClick={() => openExplorerForProject(proj.id)}
                     className="cursor-pointer"
                   >
-                    <h3 className="text-lg font-serif text-white group-hover:text-[#EAD07C] transition-colors mb-1">
+                    <h3 className="text-xl sm:text-2xl font-serif text-white group-hover:text-[#EAD07C] transition-colors mb-1">
                       {proj.name}
                     </h3>
-                    <p className="text-xs text-slate-400 font-light mb-3">
+                    <p className="text-sm text-slate-200 font-normal mb-3">
                       {proj.typology}
                     </p>
                   </div>
 
                   {/* Active Construction Progress Bar */}
-                  <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
-                    <div className="flex justify-between text-[11px]">
-                      <span className="text-slate-400 font-light">Active Stage:</span>
-                      <span className="text-white font-medium text-right truncate max-w-[170px]">
+                  <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 space-y-2">
+                    <div className="flex justify-between text-xs sm:text-sm gap-2">
+                      <span className="text-slate-300 font-normal">Active Stage:</span>
+                      <span className="text-white font-medium text-right truncate max-w-[180px]">
                         {proj.stage}
                       </span>
                     </div>
 
-                    <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                    <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
                       <div
                         className="h-full rounded-full bg-gradient-to-r from-[#B2881E] to-[#EAD07C]"
                         style={{ width: `${proj.progress}%` }}
                       />
                     </div>
 
-                    <div className="flex justify-between text-[10px] text-slate-400">
+                    <div className="flex justify-between text-xs text-slate-200">
                       <span>Status: {proj.progress}% Built</span>
                       <span>Handover: {proj.possession}</span>
                     </div>
@@ -306,17 +306,17 @@ export default function UnderConstructionPortfolio({ onOpenEnquiry }: UnderConst
                 </div>
 
                 {/* Footer Actions */}
-                <div className="pt-2 flex items-center justify-between border-t border-white/10 gap-2">
+                <div className="pt-3 flex items-center justify-between border-t border-white/10 gap-2">
                   <button
                     type="button"
                     onClick={() => openExplorerForProject(proj.id)}
-                    className="text-[11px] text-[#EAD07C] hover:text-white transition-colors flex items-center space-x-1"
+                    className="text-xs sm:text-sm font-medium text-[#EAD07C] hover:text-white transition-colors flex items-center space-x-1.5"
                   >
-                    <Eye className="w-3.5 h-3.5 text-[#C59B27]" />
+                    <Eye className="w-4 h-4 text-[#C59B27]" />
                     <span>View Photos ({proj.galleryImages?.length || 4})</span>
                   </button>
 
-                  <div className="flex items-center space-x-1.5 shrink-0">
+                  <div className="flex items-center space-x-2 shrink-0">
                     <a
                       href={`https://wa.me/${contact.whatsappNumber}?text=Hello%20Rudra%20Real%20Estate,%20I%20would%20like%20the%20price%20sheet%20and%20details%20for%20${encodeURIComponent(
                         proj.name
@@ -324,18 +324,18 @@ export default function UnderConstructionPortfolio({ onOpenEnquiry }: UnderConst
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Enquire on WhatsApp"
-                      className="p-1.5 rounded-full bg-white/5 hover:bg-emerald-600/30 text-emerald-400 border border-white/10 hover:border-emerald-500/40 transition-colors"
+                      className="p-2 rounded-full bg-white/10 hover:bg-emerald-600/35 text-emerald-400 border border-white/15 hover:border-emerald-500/50 transition-colors"
                     >
-                      <MessageCircle className="w-3.5 h-3.5" />
+                      <MessageCircle className="w-4 h-4" />
                     </a>
 
                     <button
                       type="button"
                       onClick={() => handleEnquiry(proj.name)}
-                      className="px-3.5 py-1.5 rounded-full gold-shimmer-btn text-[#040B18] text-[10px] font-bold tracking-wider uppercase transition-all flex items-center space-x-1 hover:scale-105"
+                      className="px-4 py-2 rounded-full gold-shimmer-btn text-[#040B18] text-xs font-bold tracking-wider uppercase transition-all flex items-center space-x-1.5 hover:scale-105"
                     >
                       <span>Hardhat Tour</span>
-                      <ArrowRight className="w-3 h-3" />
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>

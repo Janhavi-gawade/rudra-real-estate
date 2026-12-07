@@ -31,42 +31,42 @@ export default function LocationSection({ onOpenEnquiry }: LocationSectionProps)
 
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
         {/* Section Header */}
-        <div className={`text-center max-w-2xl mx-auto mb-8 sm:mb-14 reveal-fade-up ${isVisible ? 'is-visible' : ''}`}>
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#C59B27]/10 border border-[#C59B27]/30 text-[#EAD07C] text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase mb-3 sm:mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
+        <div className={`text-center max-w-3xl mx-auto mb-8 sm:mb-14 reveal-fade-up ${isVisible ? 'is-visible' : ''}`}>
+          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-[#C59B27]/15 border border-[#C59B27]/40 text-[#EAD07C] text-xs sm:text-sm font-semibold tracking-widest uppercase mb-4">
+            <Sparkles className="w-4 h-4 text-[#C59B27]" />
             <span>CONNECTIVITY</span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light font-serif text-white tracking-tight mb-2 sm:mb-3">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-normal font-serif text-white tracking-tight mb-3 sm:mb-4">
             {location.title}
           </h2>
 
-          <p className="text-xs sm:text-base text-slate-300/80 font-light leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-200 font-normal leading-relaxed">
             {location.subtitle}
           </p>
         </div>
 
         {/* Location Highlights Cards Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 mb-12">
           {location.landmarks.map((landmark, idx) => (
             <div
               key={idx}
-              className={`p-4 sm:p-6 rounded-2xl bg-[#061024] border border-white/10 hover:border-[#C59B27]/40 transition-all duration-300 group shadow-lg reveal-fade-up ${
+              className={`p-5 sm:p-6 rounded-2xl bg-[#061024] border border-white/15 hover:border-[#C59B27]/50 transition-all duration-300 group shadow-lg reveal-fade-up ${
                 isVisible ? 'is-visible' : ''
               }`}
               style={{ transitionDelay: `${idx * 60}ms` }}
             >
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[9px] sm:text-[10px] uppercase tracking-widest font-semibold text-[#EAD07C]">
+              <div className="flex items-center justify-between mb-2.5 gap-2">
+                <span className="text-xs uppercase tracking-widest font-semibold text-[#EAD07C]">
                   {landmark.category}
                 </span>
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#C59B27]/10 text-[#EAD07C] border border-[#C59B27]/30 flex items-center space-x-1">
-                  <Clock className="w-3 h-3 text-[#C59B27]" />
+                <span className="text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-full bg-[#C59B27]/15 text-[#EAD07C] border border-[#C59B27]/35 flex items-center space-x-1 shrink-0">
+                  <Clock className="w-3.5 h-3.5 text-[#C59B27]" />
                   <span>{landmark.driveTime}</span>
                 </span>
               </div>
 
-              <h3 className="text-sm sm:text-base font-serif text-white group-hover:text-[#EAD07C] transition-colors">
+              <h3 className="text-base sm:text-lg font-serif text-white group-hover:text-[#EAD07C] transition-colors">
                 {landmark.destination}
               </h3>
             </div>
@@ -74,18 +74,18 @@ export default function LocationSection({ onOpenEnquiry }: LocationSectionProps)
         </div>
 
         {/* Minimal Experience Centre / Site Tour Card */}
-        <div className={`relative rounded-3xl overflow-hidden border border-[#C59B27]/30 bg-gradient-to-r from-[#061024] via-[#0A1B3B] to-[#061024] p-6 sm:p-10 shadow-2xl reveal-scale ${isVisible ? 'is-visible' : ''}`}>
+        <div className={`relative rounded-3xl overflow-hidden border border-[#C59B27]/35 bg-gradient-to-r from-[#061024] via-[#0A1B3B] to-[#061024] p-6 sm:p-10 shadow-2xl reveal-scale ${isVisible ? 'is-visible' : ''}`}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-8 space-y-2">
-              <div className="inline-flex items-center space-x-2 text-[10px] tracking-[0.25em] uppercase text-[#EAD07C] font-semibold">
-                <HardHat className="w-3.5 h-3.5 text-[#C59B27]" />
+            <div className="lg:col-span-8 space-y-2.5">
+              <div className="inline-flex items-center space-x-2 text-xs tracking-[0.22em] uppercase text-[#EAD07C] font-semibold">
+                <HardHat className="w-4 h-4 text-[#C59B27]" />
                 <span>RUDRA REAL ESTATE ADVISORY DESK</span>
               </div>
-              <h3 className="text-lg sm:text-2xl font-serif text-white font-light">
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-serif text-white font-normal leading-snug">
                 {location.address}
               </h3>
-              <p className="text-xs text-slate-400 font-light">
-                {contact.siteOfficeHours} • Dedicated advisor consultations & site visits
+              <p className="text-sm sm:text-base text-slate-200 font-normal">
+                {contact.siteOfficeHours} • Dedicated advisor consultations &amp; site visits
               </p>
             </div>
 

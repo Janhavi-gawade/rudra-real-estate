@@ -240,7 +240,7 @@ export default function ProjectExplorerModal({
 
             {/* Project Short Synopsis */}
             {currentProject.description && (
-              <p className="text-xs text-slate-300 font-light leading-relaxed pt-1">
+              <p className="text-sm sm:text-base text-slate-200 font-normal leading-relaxed pt-1">
                 {currentProject.description}
               </p>
             )}
@@ -250,10 +250,10 @@ export default function ProjectExplorerModal({
           <div className="lg:col-span-5 flex flex-col justify-between p-4 sm:p-6 space-y-5 bg-[#040B18]/70">
             <div className="space-y-4">
               <div>
-                <span className="text-[10px] uppercase font-mono tracking-widest text-[#EAD07C] block mb-1">
+                <span className="text-xs uppercase font-mono tracking-widest text-[#EAD07C] block mb-1">
                   Active Construction Stage
                 </span>
-                <div className="flex items-center justify-between text-xs sm:text-sm font-semibold text-white mb-2">
+                <div className="flex items-center justify-between text-sm sm:text-base font-semibold text-white mb-2">
                   <span className="flex items-center space-x-1.5 text-amber-300">
                     <HardHat className="w-4 h-4 text-amber-400" />
                     <span>{currentProject.stage}</span>
@@ -262,7 +262,7 @@ export default function ProjectExplorerModal({
                 </div>
 
                 {/* Progress Bar */}
-                <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                <div className="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-[#B2881E] to-[#EAD07C]"
                     style={{ width: `${currentProject.progress}%` }}
@@ -272,30 +272,30 @@ export default function ProjectExplorerModal({
 
               {/* Key Metrics Grid */}
               <div className="grid grid-cols-2 gap-3 py-2 border-y border-white/10">
-                <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5">
-                  <span className="text-[9px] uppercase tracking-wider text-slate-400 block mb-0.5 font-mono">
+                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                  <span className="text-xs uppercase tracking-wider text-slate-300 block mb-0.5 font-mono">
                     Starting Pre-Launch
                   </span>
-                  <span className="text-sm sm:text-base font-serif font-semibold text-[#EAD07C]">
+                  <span className="text-base sm:text-lg font-serif font-semibold text-[#EAD07C]">
                     {currentProject.priceStarting}
                   </span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5">
-                  <span className="text-[9px] uppercase tracking-wider text-slate-400 block mb-0.5 font-mono">
+                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                  <span className="text-xs uppercase tracking-wider text-slate-300 block mb-0.5 font-mono">
                     Target Handover
                   </span>
-                  <span className="text-xs sm:text-sm font-semibold text-white flex items-center space-x-1">
-                    <Calendar className="w-3.5 h-3.5 text-[#C59B27]" />
+                  <span className="text-sm sm:text-base font-semibold text-white flex items-center space-x-1.5">
+                    <Calendar className="w-4 h-4 text-[#C59B27]" />
                     <span>{currentProject.possession}</span>
                   </span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 col-span-2">
-                  <span className="text-[9px] uppercase tracking-wider text-slate-400 block mb-0.5 font-mono">
+                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 col-span-2">
+                  <span className="text-xs uppercase tracking-wider text-slate-300 block mb-0.5 font-mono">
                     Available Typologies
                   </span>
-                  <span className="text-xs sm:text-sm font-semibold text-white">
+                  <span className="text-sm sm:text-base font-semibold text-white">
                     {currentProject.typology}
                   </span>
                 </div>
@@ -303,14 +303,14 @@ export default function ProjectExplorerModal({
 
               {/* Highlights */}
               {currentProject.highlights && (
-                <div className="space-y-1.5">
-                  <span className="text-[10px] uppercase font-mono text-slate-400 block tracking-wider">
+                <div className="space-y-2">
+                  <span className="text-xs uppercase font-mono text-slate-300 block tracking-wider">
                     Key Development Advantages
                   </span>
-                  <ul className="space-y-1 text-xs text-slate-300 font-light">
+                  <ul className="space-y-1.5 text-sm text-slate-200 font-normal">
                     {currentProject.highlights.map((h: string, i: number) => (
                       <li key={i} className="flex items-start space-x-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#C59B27] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#C59B27] shrink-0 mt-0.5" />
                         <span>{h}</span>
                       </li>
                     ))}
@@ -319,12 +319,12 @@ export default function ProjectExplorerModal({
               )}
 
               {/* MahaRERA Compliance Tag */}
-              <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+              <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between text-xs sm:text-sm text-slate-300 font-mono">
                 <span className="flex items-center space-x-1.5 text-emerald-400">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
                   <span>MahaRERA Audited</span>
                 </span>
-                <span className="text-white font-medium">{currentProject.reraNumber}</span>
+                <span className="text-white font-semibold">{currentProject.reraNumber}</span>
               </div>
             </div>
 
@@ -333,17 +333,17 @@ export default function ProjectExplorerModal({
               <button
                 type="button"
                 onClick={handleHardhatEnquiry}
-                className="w-full py-3.5 px-6 rounded-full font-semibold text-xs tracking-widest uppercase text-[#040B18] gold-shimmer-btn shadow-xl shadow-[#C59B27]/30 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center space-x-2"
+                className="w-full py-3.5 px-6 rounded-full font-bold text-xs sm:text-sm tracking-widest uppercase text-[#040B18] gold-shimmer-btn shadow-xl shadow-[#C59B27]/30 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center space-x-2"
               >
                 <span>Book Hardhat Site Inspection</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
 
               <a
                 href={`https://wa.me/${contact.whatsappNumber}?text=Hello%20Rudra%20Real%20Estate,%20I%20would%20like%20photos,%20floor%20plans%20and%20the%20price%20sheet%20for%20${encodeURIComponent(currentProject.name)}.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 px-5 rounded-full bg-emerald-600/90 hover:bg-emerald-600 text-white font-semibold text-xs tracking-wider uppercase flex items-center justify-center space-x-2 transition-all shadow-lg"
+                className="w-full py-3.5 px-5 rounded-full bg-emerald-600/90 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center space-x-2 transition-all shadow-lg"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Get Full Floor Plans on WhatsApp</span>

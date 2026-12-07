@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/about',
-        destination: '/#project-overview',
+        destination: '/#about-broker',
         permanent: false,
       },
       {

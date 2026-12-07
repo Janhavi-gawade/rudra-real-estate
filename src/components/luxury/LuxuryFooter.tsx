@@ -39,40 +39,35 @@ export default function LuxuryFooter() {
               </div>
             </div>
 
-            <p className="text-xs text-slate-400 font-light leading-relaxed max-w-sm">
+            <p className="text-sm text-slate-300 font-normal leading-relaxed max-w-sm">
               Independent luxury real estate brokerage and advisory firm. We guide home buyers and investors into Pune's highest-appreciation under-construction residential landmarks with certified MahaRERA transparency and zero client brokerage.
             </p>
 
-            <div className="flex items-center space-x-2 text-xs text-[#EAD07C]">
+            <div className="flex items-center space-x-2 text-sm text-[#EAD07C]">
               <ShieldCheck className="w-4 h-4 text-[#C59B27]" />
               <span>{identity.reraNumber}</span>
             </div>
           </div>
 
           {/* Quick Anchor Links */}
-          <div className="lg:col-span-3 space-y-2">
-            <h4 className="text-[11px] uppercase tracking-widest text-white font-semibold mb-3">
+          <div className="lg:col-span-3 space-y-2.5">
+            <h4 className="text-xs uppercase tracking-widest text-white font-semibold mb-3">
               Brokerage Portfolio
             </h4>
-            <ul className="space-y-1.5 text-xs">
-              <li>
-                <a href="#project-overview" className="hover:text-[#EAD07C] transition-colors">
-                  Advisory Overview
-                </a>
-              </li>
-              <li>
-                <a href="#tower-elevation" className="hover:text-[#EAD07C] transition-colors">
-                  3D Skyscraper HUD & Drone View
-                </a>
-              </li>
+            <ul className="space-y-2 text-sm text-slate-300">
               <li>
                 <a href="#under-construction-portfolio" className="hover:text-[#EAD07C] transition-colors">
                   Under-Construction Projects
                 </a>
               </li>
               <li>
-                <a href="#under-construction-advantages" className="hover:text-[#EAD07C] transition-colors">
-                  Why Buy Under-Construction
+                <a href="#tower-elevation" className="hover:text-[#EAD07C] transition-colors">
+                  3D Skyscraper HUD &amp; Drone View
+                </a>
+              </li>
+              <li>
+                <a href="#about-broker" className="hover:text-[#EAD07C] transition-colors">
+                  About Founder &amp; Awards
                 </a>
               </li>
               <li>
@@ -90,11 +85,11 @@ export default function LuxuryFooter() {
 
           {/* Advisory Office & Contact */}
           <div className="lg:col-span-4 space-y-3">
-            <h4 className="text-[11px] uppercase tracking-widest text-white font-semibold mb-3">
+            <h4 className="text-xs uppercase tracking-widest text-white font-semibold mb-3">
               Rudra Advisory Office
             </h4>
 
-            <div className="space-y-2.5 text-xs font-light">
+            <div className="space-y-3 text-sm text-slate-300 font-normal">
               <div className="flex items-start space-x-2">
                 <MapPin className="w-3.5 h-3.5 text-[#C59B27] shrink-0 mt-0.5" />
                 <span>{contact.siteOfficeAddress}</span>

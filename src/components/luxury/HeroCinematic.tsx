@@ -77,91 +77,91 @@ export default function HeroCinematic({ onOpenEnquiry }: HeroCinematicProps) {
       {/* 2. Focused Cyber-Luxury Hero Content */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 text-center flex flex-col items-center justify-center pt-24 sm:pt-28 pb-12">
         {/* Live Telemetry Pill */}
-        <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-[#00F2FE]/40 text-[#4FACFE] text-[10px] sm:text-xs font-mono font-semibold tracking-wider uppercase mb-5 sm:mb-6 shadow-2xl animate-cinematic-reveal hero-stagger-1">
+        <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[#00F2FE]/45 text-[#4FACFE] text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase mb-5 sm:mb-6 shadow-2xl animate-cinematic-reveal hero-stagger-1">
           <span className="w-2 h-2 rounded-full bg-[#00F2FE] animate-ping" />
           <span>LIVE TELEMETRY: ACTIVE 14TH SLAB CASTING • 100% MAHARERA AUDITED</span>
         </div>
 
         {/* Brand Monogram */}
-        <p className="text-xs sm:text-sm uppercase tracking-[0.45em] text-[#C59B27] font-semibold mb-3 animate-cinematic-reveal hero-stagger-2">
+        <p className="text-sm sm:text-base uppercase tracking-[0.35em] text-[#EAD07C] font-semibold mb-3 animate-cinematic-reveal hero-stagger-2">
           {identity.projectName} • LUXURY PROPERTY BROKERAGE
         </p>
 
         {/* High-Impact Editorial Headline */}
-        <h1 className="text-3xl sm:text-6xl md:text-7xl font-light font-serif text-white tracking-tight leading-[1.1] mb-4 sm:mb-6 max-w-4xl animate-cinematic-reveal hero-stagger-3">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal font-serif text-white tracking-tight leading-[1.08] mb-5 sm:mb-6 max-w-5xl animate-cinematic-reveal hero-stagger-3">
           The Skyline Was Designed First.
         </h1>
 
         {/* Subheadline */}
-        <p className="text-xs sm:text-base md:text-lg text-slate-300 font-light max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 tracking-wide animate-cinematic-reveal hero-stagger-4">
+        <p className="text-base sm:text-lg md:text-xl text-slate-200 font-normal max-w-3xl mx-auto leading-relaxed mb-7 sm:mb-9 tracking-wide animate-cinematic-reveal hero-stagger-4">
           Curated under-construction luxury residences, riverfront sky mansions, and high-growth pre-launch developments across Pune with zero client brokerage.
         </p>
 
         {/* Quick Interactive Mode Switcher Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-10 animate-cinematic-reveal hero-stagger-4">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8 sm:mb-10 animate-cinematic-reveal hero-stagger-4">
           <button
             type="button"
             onClick={() => scrollToSection('tower-elevation')}
-            className="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-[#00F2FE]/50 text-[#00F2FE] text-[11px] font-mono tracking-wider transition-all flex items-center space-x-1.5 hover:scale-105 shadow-md"
+            className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#00F2FE]/55 text-[#4FACFE] text-xs sm:text-sm font-mono font-medium tracking-wide transition-all flex items-center space-x-2 hover:scale-105 shadow-md"
           >
-            <Building className="w-3.5 h-3.5 text-[#00F2FE]" />
+            <Building className="w-4 h-4 text-[#00F2FE]" />
             <span>3D Tower Telemetry HUD</span>
           </button>
 
           <button
             type="button"
             onClick={() => scrollToSection('tower-elevation')}
-            className="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-[#4FACFE]/50 text-[#4FACFE] text-[11px] font-mono tracking-wider transition-all flex items-center space-x-1.5 hover:scale-105 shadow-md"
+            className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#4FACFE]/55 text-[#7AC5FF] text-xs sm:text-sm font-mono font-medium tracking-wide transition-all flex items-center space-x-2 hover:scale-105 shadow-md"
           >
-            <Plane className="w-3.5 h-3.5 text-[#4FACFE]" />
+            <Plane className="w-4 h-4 text-[#4FACFE]" />
             <span>Drone Balcony Altitude Simulator</span>
           </button>
 
           <button
             type="button"
             onClick={() => scrollToSection('under-construction-portfolio')}
-            className="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-[#C59B27]/50 text-[#EAD07C] text-[11px] font-mono tracking-wider transition-all flex items-center space-x-1.5 hover:scale-105 shadow-md"
+            className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#C59B27]/60 text-[#EAD07C] text-xs sm:text-sm font-mono font-medium tracking-wide transition-all flex items-center space-x-2 hover:scale-105 shadow-md"
           >
-            <Building className="w-3.5 h-3.5 text-[#C59B27]" />
-            <span>Explore Projects & Videos</span>
+            <Building className="w-4 h-4 text-[#C59B27]" />
+            <span>Explore Projects &amp; Videos</span>
           </button>
         </div>
 
         {/* Primary CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto animate-cinematic-reveal hero-stagger-5 max-w-xs sm:max-w-none mb-10 sm:mb-12">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 w-full sm:w-auto animate-cinematic-reveal hero-stagger-5 max-w-xs sm:max-w-none mb-10 sm:mb-12">
           <button
             type="button"
             onClick={() => scrollToSection('tower-elevation')}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-xs tracking-widest uppercase text-[#040B18] gold-shimmer-btn shadow-2xl shadow-[#C59B27]/30 transition-all hover:scale-105 active:scale-95 flex items-center justify-center space-x-2"
+            className="w-full sm:w-auto px-8 py-4 rounded-full font-bold text-xs sm:text-sm tracking-widest uppercase text-[#040B18] gold-shimmer-btn shadow-2xl shadow-[#C59B27]/30 transition-all hover:scale-105 active:scale-95 flex items-center justify-center space-x-2"
           >
             <span>Launch 3D Skyscraper HUD</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-4 h-4" />
           </button>
 
           <button
             type="button"
             onClick={handleEnquiry}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-xs tracking-widest uppercase text-[#EAD07C] bg-white/5 hover:bg-white/10 backdrop-blur-md border border-[#C59B27]/40 transition-all hover:scale-105 active:scale-95 flex items-center justify-center space-x-2"
+            className="w-full sm:w-auto px-8 py-4 rounded-full font-bold text-xs sm:text-sm tracking-widest uppercase text-[#EAD07C] bg-white/10 hover:bg-white/15 backdrop-blur-md border border-[#C59B27]/50 transition-all hover:scale-105 active:scale-95 flex items-center justify-center space-x-2"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
+            <Sparkles className="w-4 h-4 text-[#C59B27]" />
             <span>Book VIP Hardhat Tour</span>
           </button>
         </div>
 
         {/* 4 Proof Metrics */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 pt-6 border-t border-white/10 w-full max-w-4xl">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6 pt-6 border-t border-white/15 w-full max-w-5xl">
           {brokerStats.map((stat, idx) => (
             <div
               key={idx}
-              className="p-3 sm:p-4 rounded-2xl bg-white/[0.02] border border-white/5 backdrop-blur-sm text-center"
+              className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm text-center"
             >
-              <span className="text-[10px] uppercase tracking-widest text-slate-400 block mb-1 font-mono">
+              <span className="text-xs sm:text-sm uppercase tracking-wider text-slate-200 block mb-1 font-mono font-medium">
                 {stat.label}
               </span>
-              <span className="text-base sm:text-xl font-serif font-semibold text-[#EAD07C] block mb-0.5">
+              <span className="text-xl sm:text-2xl md:text-3xl font-serif font-semibold text-[#EAD07C] block mb-1">
                 {stat.value}
               </span>
-              <span className="text-[10px] text-slate-400 font-light block">
+              <span className="text-xs sm:text-sm text-slate-300 font-normal block">
                 {stat.subtext}
               </span>
             </div>

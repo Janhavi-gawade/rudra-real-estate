@@ -167,17 +167,68 @@ export interface ProjectConfig {
       diagramUrl: string;
     }[];
   };
+  aboutBroker: {
+    badge: string;
+    brandName: string;
+    commitment: string;
+    tagline: string;
+    experienceYears: string;
+    services: string[];
+    locationsCovered: string[];
+    aboutParagraphs: string[];
+    founder: {
+      name: string;
+      title: string;
+      photoUrl: string;
+      experienceLabel: string;
+      bioParagraphs: string[];
+    };
+    vision: {
+      headline: string;
+      quote: string;
+      paragraphs: string[];
+    };
+    coreValues: {
+      number: string;
+      title: string;
+      description: string;
+    }[];
+    achievements: {
+      summary: string;
+      developers: string[];
+      highlights: {
+        title: string;
+        description: string;
+      }[];
+      gallery: {
+        id: string;
+        title: string;
+        issuer: string;
+        year: string;
+        category: 'Trophy' | 'Developer Award' | 'MahaRERA Certificate';
+        imageUrl: string;
+        caption: string;
+      }[];
+    };
+    reraDetails: {
+      number: string;
+      firstTerm: string;
+      secondTerm: string;
+      trainingNote: string;
+      examStatus: string;
+    };
+  };
 }
 
 export const projectConfig: ProjectConfig = {
   identity: {
     projectName: "Rudra Real Estate",
-    tagline: "Pune's Premier Under-Construction Real Estate Brokerage & Advisory",
-    developerName: "Rudra Realty Advisory",
-    brokerLicense: "MahaRERA Reg. Broker: A52100038912",
-    reraNumber: "MahaRERA Registered Brokerage • A52100038912",
+    tagline: "Your Dream, Our Priority • Pune's Premier Real Estate Consultancy",
+    developerName: "Rudra Real Estate",
+    brokerLicense: "MahaRERA Reg. Broker: A52100010561",
+    reraNumber: "MahaRERA Registered Brokerage • A52100010561",
     projectStatus: "Under-Construction Luxury Portfolio",
-    statusBadge: "PUNE REAL ESTATE ADVISORY • EXCLUSIVE UNDER-CONSTRUCTION INVENTORY",
+    statusBadge: "10+ YEARS EXPERIENCE • MAHARERA REG. A52100010561",
     logo: {
       src: "/branding/rudra-logo.jpg",
       alt: "Rudra Real Estate - Luxury Property Advisory",
@@ -187,10 +238,10 @@ export const projectConfig: ProjectConfig = {
   },
 
   hero: {
-    eyebrow: "PUNE'S LUXURY REAL ESTATE BROKERAGE",
+    eyebrow: "PUNE'S TRUSTED REAL ESTATE CONSULTANCY • YOUR DREAM, OUR PRIORITY",
     headline: "CURATED UNDER-CONSTRUCTION LUXURY RESIDENCES",
     subheadline:
-      "Exclusive access to Pune's top upcoming residential landmarks. Benefit from pre-launch pricing, construction-linked security, and certified MahaRERA verification with zero brokerage.",
+      "Over 10 years of trusted advisory across Pune East & West. Exclusive access to pre-launch residential and commercial developments with certified MahaRERA verification (A52100010561) and zero client brokerage.",
     primaryCtaText: "EXPLORE UNDER-CONSTRUCTION PROJECTS",
     secondaryCtaText: "BOOK VIP HARDHAT TOUR",
     youtubeId: "peTnFrq3oEA",
@@ -200,9 +251,9 @@ export const projectConfig: ProjectConfig = {
 
   brokerStats: [
     {
-      label: "Portfolio Advised",
-      value: "₹500+ Cr",
-      subtext: "In Under-Construction Assets",
+      label: "Industry Experience",
+      value: "10+ Years",
+      subtext: "Pune Real Estate Advisory",
     },
     {
       label: "Client Brokerage",
@@ -211,8 +262,8 @@ export const projectConfig: ProjectConfig = {
     },
     {
       label: "MahaRERA Audited",
-      value: "100%",
-      subtext: "Strict Title Due Diligence",
+      value: "A52100010561",
+      subtext: "Certified & Renewed Till 2028",
     },
     {
       label: "Pre-Launch Gain",
@@ -225,31 +276,31 @@ export const projectConfig: ProjectConfig = {
     title: "PUNE'S TRUSTED REAL ESTATE BROKERAGE",
     subtitle: "Specializing in High-Appreciation Under-Construction Luxury Developments",
     description:
-      "Rudra Real Estate is an independent luxury property consultancy. We assist discerning buyers and investors in acquiring high-potential under-construction residences directly from vetted developers with complete legal transparency and zero brokerage charges.",
+      "Rudra Real Estate is a professional real estate consultancy based in Pune, Maharashtra, with over 10 years of experience. We specialize in residential and commercial properties across Pune East and Pune West — providing honest guidance, transparent communication, and personalized assistance across Buy, Rent, and Sale.",
     specifications: [
       {
-        label: "Brokerage Service",
-        value: "0% on New Bookings",
+        label: "Our Commitment",
+        value: "Your Dream, Our Priority",
       },
       {
         label: "Regulatory Standing",
-        value: "MahaRERA Registered (A52100038912)",
+        value: "MahaRERA Reg. (A52100010561)",
       },
       {
-        label: "Focus Category",
-        value: "Exclusively Under-Construction",
+        label: "Industry Experience",
+        value: "10+ Years in Pune Market",
       },
       {
-        label: "Core Corridors",
-        value: "Koregaon Park, Mundhwa, Kharadi & Baner",
+        label: "Core Locations Covered",
+        value: "Keshav Nagar, Mundhwa, Kharadi, Hadapsar, KP & Kalyani Nagar",
       },
       {
-        label: "Typical Typologies",
-        value: "3, 4 & 5 BHK Mansions & Penthouses",
+        label: "Services Offered",
+        value: "Buy • Rent • Sale & New Projects",
       },
       {
-        label: "Payment Structure",
-        value: "Construction-Linked Tranches (CLP)",
+        label: "Brokerage On New Projects",
+        value: "0% Fee on Developer Allotments",
       },
     ],
   },
@@ -684,5 +735,180 @@ export const projectConfig: ProjectConfig = {
         diagramUrl: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80",
       },
     ],
+  },
+
+  aboutBroker: {
+    badge: "ABOUT RUDRA REAL ESTATE & FOUNDER",
+    brandName: "Rudra Real Estate",
+    commitment: "Your Dream, Our Priority",
+    tagline: "Rudra Real Estate – Your Dream, Our Priority",
+    experienceYears: "10+ Years",
+    services: ["Buy", "Rent", "Sale"],
+    locationsCovered: [
+      "Keshav Nagar",
+      "Mundhwa",
+      "Kharadi",
+      "Hadapsar",
+      "Koregaon Park",
+      "Kalyani Nagar",
+      "Pune East & West",
+    ],
+    aboutParagraphs: [
+      "Rudra Real Estate is a professional real estate consultancy based in Pune, Maharashtra, with over 10 years of experience in the real estate industry.",
+      "We specialize in residential and commercial properties across Pune East and Pune West, helping individuals, families, and investors find the right property according to their requirements, preferences, and budget.",
+      "Our services include buying, selling, renting, and resale of residential and commercial properties. We also assist clients with new residential projects, property consultations, price negotiations, project information, and site visits.",
+      "At Rudra Real Estate, we believe that finding the right property is more than just a transaction – it is an important decision in every client’s life. Our focus is on providing honest guidance, transparent communication, personalized assistance, and a smooth property experience.",
+    ],
+    founder: {
+      name: "Nagesh Hanumant Ghadge",
+      title: "Founder & Real Estate Consultant | Rudra Real Estate",
+      photoUrl: "/branding/founder-nagesh-ghadge.jpg",
+      experienceLabel: "10+ Years in Pune Real Estate",
+      bioParagraphs: [
+        "Nagesh Ghadge is a real estate professional with over 10 years of experience in the Pune property market. With a strong understanding of Pune’s residential and commercial real estate sectors, he focuses on helping clients make informed property decisions.",
+        "His professional approach includes understanding clients’ requirements, identifying suitable properties, coordinating with developers, assisting with price negotiations, arranging site visits, and guiding buyers and sellers throughout the property transaction process.",
+        "Through Rudra Real Estate, his vision is to build long-term relationships based on trust, transparency, professional service, and customer satisfaction. He believes that every client deserves the right guidance and the right property at the right value.",
+      ],
+    },
+    vision: {
+      headline: "Building Pune's Most Trusted Real Estate Consultancy",
+      quote:
+        "“Yes, I have heard of Rudra Real Estate. They are a good company and provide excellent real estate consultancy services.”",
+      paragraphs: [
+        "Our vision is to establish Rudra Real Estate as one of the most trusted and recognized real estate consultancy brands in Pune, with a strong presence in Keshav Nagar and across the city.",
+        "We want our brand to be recognized not just by its name, but by the trust, credibility, professional service, and positive experiences we create for every client.",
+        "Our long-term vision is to build a respected brand that clients confidently recommend to their friends, families, and business associates.",
+      ],
+    },
+    coreValues: [
+      {
+        number: "01",
+        title: "Trust & Transparency",
+        description:
+          "We believe in building every relationship through honesty, clear communication, and transparent business practices.",
+      },
+      {
+        number: "02",
+        title: "Customer First",
+        description:
+          "Our clients’ needs and satisfaction are our priority. We focus on understanding their requirements and providing suitable property solutions.",
+      },
+      {
+        number: "03",
+        title: "Professional Excellence",
+        description:
+          "We are committed to maintaining high professional standards, providing knowledgeable guidance, and delivering quality service at every stage.",
+      },
+      {
+        number: "04",
+        title: "Integrity & Ethics",
+        description:
+          "We believe in doing business with honesty, fairness, and responsibility while maintaining the highest ethical standards.",
+      },
+      {
+        number: "05",
+        title: "Market Knowledge & Expertise",
+        description:
+          "We continuously work to understand the real estate market, property trends, and opportunities to provide informed guidance to our clients.",
+      },
+      {
+        number: "06",
+        title: "Long-Term Relationships",
+        description:
+          "We aim to build relationships that go beyond individual property transactions, creating lasting connections with clients, developers, and business partners.",
+      },
+      {
+        number: "07",
+        title: "Commitment to Growth",
+        description:
+          "We believe in continuous improvement, innovation, and adapting to changing market needs to strengthen our services and brand.",
+      },
+    ],
+    achievements: {
+      summary:
+        "Over the years, our commitment to professional service and client satisfaction has been appreciated by reputed Pune real estate developers and valued homeowners. At Rudra Real Estate, we believe that our greatest achievement is the trust people place in us.",
+      developers: [
+        "Godrej Properties",
+        "Kohinoor Group",
+        "Mantra Properties",
+        "Venkatesh Buildcon",
+      ],
+      highlights: [
+        {
+          title: "Developer Recognition & Awards",
+          description:
+            "Honoured by Pune's premier developers including Kohinoor Group (MVP 2024-25), Venkatesh Buildcon (Q1 2022 Award), Godrej Properties (Godrej Aqua Vista Appreciation), and Mantra Properties.",
+        },
+        {
+          title: "MahaRERA Training & Certification",
+          description:
+            "Successfully completed the prescribed MahaRERA Real Estate Agent Training Program (SIILC), passed qualification exams, and renewed official certification through 2028.",
+        },
+        {
+          title: "Google Reviews & Client Appreciation",
+          description:
+            "Every satisfied client, positive review, referral, and word of appreciation stands as our proudest benchmark of integrity and advisory excellence.",
+        },
+      ],
+      gallery: [
+        {
+          id: "kohinoor-mvp",
+          title: "Kohinoor Most Valuable Partner (MVP) 2024–25",
+          issuer: "Kohinoor Group (Signed by Vineet Goyal, JMD)",
+          year: "2024–25",
+          category: "Developer Award",
+          imageUrl: "/awards/kohinoor-mvp-2024-25.jpg",
+          caption:
+            "Certificate of Partnership honouring Nagesh Hanumant Ghadge as Kohinoor's Most Valuable Partner 2024–25.",
+        },
+        {
+          id: "venkatesh-trophy",
+          title: "Q1 2022 Award — Memento of Appreciation",
+          issuer: "Shree Venkatesh Buildcon Pvt. Ltd.",
+          year: "Q1 2022",
+          category: "Trophy",
+          imageUrl: "/awards/venkatesh-trophy-q1-2022.jpg",
+          caption:
+            "Awarded to Rudra Real Estate for extraordinary service and dedication to Venkatesh Buildcon.",
+        },
+        {
+          id: "office-wall-awards",
+          title: "Godrej, Mantra, Venkatesh & MahaRERA Honours",
+          issuer: "Godrej Aqua Vista • Mantra • Venkatesh • SIILC",
+          year: "Certified Wall",
+          category: "Developer Award",
+          imageUrl: "/awards/office-wall-certificates.jpg",
+          caption:
+            "Displayed at Prestige Chamber HQ: Godrej Aqua Vista Appreciation, Mantra Properties Certificate of Excellence, Venkatesh Buildcon Citation, and SIILC MahaRERA Training Completion.",
+        },
+        {
+          id: "maharera-renewed",
+          title: "MahaRERA Registration Certificate (Form 'H') — Active",
+          issuer: "Maharashtra Real Estate Regulatory Authority",
+          year: "09/02/2023 – 09/02/2028",
+          category: "MahaRERA Certificate",
+          imageUrl: "/awards/maharera-cert-2023-2028.jpg",
+          caption:
+            "Official renewed MahaRERA Real Estate Agent Registration No. A52100010561 issued to Nagesh Hanumant Ghadge, valid till 09/02/2028.",
+        },
+        {
+          id: "maharera-initial",
+          title: "MahaRERA Registration Certificate (Form 'H') — Founding Term",
+          issuer: "Maharashtra Real Estate Regulatory Authority",
+          year: "07/11/2017 – 07/11/2022",
+          category: "MahaRERA Certificate",
+          imageUrl: "/awards/maharera-cert-2017-2022.jpg",
+          caption:
+            "Initial MahaRERA Real Estate Agent Registration No. A52100010561 issued in 2017, establishing continuous regulatory compliance.",
+        },
+      ],
+    },
+    reraDetails: {
+      number: "A52100010561",
+      firstTerm: "07/11/2017 to 07/11/2022",
+      secondTerm: "09/02/2023 to 09/02/2028",
+      trainingNote: "MahaRERA Agent Training Complete (SIILC)",
+      examStatus: "MahaRERA Exam Passing Certified",
+    },
   },
 };

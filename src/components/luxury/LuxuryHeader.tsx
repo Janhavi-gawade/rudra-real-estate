@@ -35,10 +35,9 @@ export default function LuxuryHeader({ onOpenEnquiry }: LuxuryHeaderProps) {
   };
 
   const navLinks = [
-    { label: 'Overview', href: '#project-overview' },
-    { label: '3D Tower HUD', href: '#tower-elevation' },
     { label: 'Projects', href: '#under-construction-portfolio' },
-    { label: 'Why Us', href: '#under-construction-advantages' },
+    { label: '3D Tower HUD', href: '#tower-elevation' },
+    { label: 'About & Awards', href: '#about-broker' },
     { label: '3D Cinema', href: '#cinematic-videos' },
     { label: 'Corridors', href: '#project-location' },
   ];
@@ -68,10 +67,10 @@ export default function LuxuryHeader({ onOpenEnquiry }: LuxuryHeaderProps) {
               </div>
             )}
             <div className="flex flex-col min-w-0">
-              <span className="text-sm sm:text-base font-serif tracking-wider text-white truncate max-w-[200px] sm:max-w-none">
+              <span className="text-base sm:text-lg font-serif font-medium tracking-wider text-white truncate max-w-[200px] sm:max-w-none">
                 {identity.projectName}
               </span>
-              <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.2em] sm:tracking-[0.25em] text-amber-300 font-semibold flex items-center space-x-1">
+              <span className="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-amber-300 font-semibold flex items-center space-x-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
                 <span>Luxury Real Estate Brokerage</span>
               </span>
@@ -84,7 +83,7 @@ export default function LuxuryHeader({ onOpenEnquiry }: LuxuryHeaderProps) {
               <a
                 key={link.label}
                 href={link.href}
-                className="text-[11px] uppercase tracking-widest text-slate-300 hover:text-[#EAD07C] transition-colors"
+                className="text-xs sm:text-sm uppercase tracking-wider font-medium text-slate-200 hover:text-[#EAD07C] transition-colors"
               >
                 {link.label}
               </a>
@@ -97,18 +96,18 @@ export default function LuxuryHeader({ onOpenEnquiry }: LuxuryHeaderProps) {
 
             <a
               href={`tel:+91${contact.phone}`}
-              className="hidden xl:flex items-center space-x-1.5 text-xs text-slate-300 hover:text-white transition-colors"
+              className="hidden xl:flex items-center space-x-1.5 text-sm text-slate-200 hover:text-white transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#C59B27]" />
+              <Phone className="w-4 h-4 text-[#C59B27]" />
               <span>{contact.displayPhone}</span>
             </a>
 
             <button
               type="button"
               onClick={handleEnquiryClick}
-              className="hidden sm:flex px-4 py-2 rounded-full font-semibold text-xs tracking-wider uppercase text-[#040B18] gold-shimmer-btn shadow-md shadow-[#C59B27]/25 transition-all hover:scale-105 active:scale-95 items-center space-x-1.5"
+              className="hidden sm:flex px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm tracking-wider uppercase text-[#040B18] gold-shimmer-btn shadow-md shadow-[#C59B27]/25 transition-all hover:scale-105 active:scale-95 items-center space-x-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#040B18]" />
+              <Sparkles className="w-4 h-4 text-[#040B18]" />
               <span>Register</span>
             </button>
 

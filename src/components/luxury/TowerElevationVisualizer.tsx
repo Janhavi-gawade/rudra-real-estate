@@ -201,44 +201,44 @@ export default function TowerElevationVisualizer({ onOpenEnquiry }: TowerElevati
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
         {/* Section Header */}
         <div className={`text-center max-w-3xl mx-auto mb-10 sm:mb-14 reveal-fade-up ${isVisible ? 'is-visible' : ''}`}>
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#00F2FE]/10 border border-[#00F2FE]/30 text-[#4FACFE] text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase mb-3 sm:mb-4 shadow-lg shadow-[#00F2FE]/10">
-            <Layers className="w-3.5 h-3.5 text-[#00F2FE] animate-pulse" />
+          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-[#00F2FE]/15 border border-[#00F2FE]/35 text-[#4FACFE] text-xs sm:text-sm font-semibold tracking-widest uppercase mb-4 shadow-lg shadow-[#00F2FE]/10">
+            <Layers className="w-4 h-4 text-[#00F2FE] animate-pulse" />
             <span>INTERACTIVE 3D SKYSCRAPER HUD &amp; ELEVATION</span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-light font-serif text-white tracking-tight mb-2 sm:mb-3">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-normal font-serif text-white tracking-tight mb-3 sm:mb-4">
             Select Your Altitude &amp; View Corridor
           </h2>
 
-          <p className="text-xs sm:text-base text-slate-300/80 font-light leading-relaxed mb-6 sm:mb-8">
+          <p className="text-base sm:text-lg text-slate-200 font-normal leading-relaxed mb-6 sm:mb-8">
             Experience real-time structural telemetry, live slab progression, and simulated drone balcony vistas from each architectural tier prior to final handover.
           </p>
 
           {/* Dual Experience Mode Switcher (HUD vs Drone Balcony View) */}
-          <div className="inline-flex items-center p-1 rounded-full bg-[#061024] border border-white/10 shadow-2xl">
+          <div className="inline-flex flex-wrap justify-center items-center p-1.5 rounded-full bg-[#061024] border border-white/15 shadow-2xl gap-1">
             <button
               type="button"
               onClick={() => setViewMode('3D_HUD')}
-              className={`px-5 py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all duration-300 flex items-center space-x-2 ${
+              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm uppercase tracking-wider font-semibold transition-all duration-300 flex items-center space-x-2 ${
                 viewMode === '3D_HUD'
                   ? 'bg-gradient-to-r from-[#B2881E] to-[#EAD07C] text-[#040B18] shadow-lg shadow-[#C59B27]/30 scale-105'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-slate-200 hover:text-white'
               }`}
             >
-              <Building className="w-3.5 h-3.5" />
+              <Building className="w-4 h-4" />
               <span>3D Tower Telemetry HUD</span>
             </button>
 
             <button
               type="button"
               onClick={() => setViewMode('DRONE_BALCONY')}
-              className={`px-5 py-2 rounded-full text-xs uppercase tracking-wider font-semibold transition-all duration-300 flex items-center space-x-2 ${
+              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm uppercase tracking-wider font-semibold transition-all duration-300 flex items-center space-x-2 ${
                 viewMode === 'DRONE_BALCONY'
                   ? 'bg-gradient-to-r from-[#00F2FE] to-[#4FACFE] text-[#040B18] shadow-lg shadow-[#00F2FE]/30 scale-105'
-                  : 'text-slate-400 hover:text-white'
+                  : 'text-slate-200 hover:text-white'
               }`}
             >
-              <Plane className="w-3.5 h-3.5" />
+              <Plane className="w-4 h-4" />
               <span>Drone Balcony Altitude Simulator</span>
             </button>
           </div>
@@ -247,17 +247,17 @@ export default function TowerElevationVisualizer({ onOpenEnquiry }: TowerElevati
         {/* Main Interactive Stage */}
         <div className={`grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch reveal-scale ${isVisible ? 'is-visible' : ''}`}>
           {/* LEFT COLUMN: Vertical Skyscraper Tier Selector (Levels 04 to 28) */}
-          <div className="lg:col-span-4 flex flex-col justify-between space-y-2.5 bg-[#061024]/80 backdrop-blur-xl p-4 sm:p-5 rounded-3xl border border-white/10 shadow-2xl">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10 text-[11px] text-slate-400 font-mono">
-              <span className="flex items-center space-x-1.5 text-[#EAD07C]">
+          <div className="lg:col-span-4 flex flex-col justify-between space-y-2.5 bg-[#061024]/90 backdrop-blur-xl p-4 sm:p-5 rounded-3xl border border-white/15 shadow-2xl">
+            <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs text-slate-300 font-mono">
+              <span className="flex items-center space-x-1.5 text-[#EAD07C] font-semibold">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>ARCHITECTURAL SLAB MATRIX</span>
               </span>
-              <span>28 TOTAL LEVELS</span>
+              <span>28 LEVELS</span>
             </div>
 
             {/* Vertical Tier Selector Buttons with Laser Beam Highlight Effect */}
-            <div className="space-y-2 flex-1 flex flex-col justify-around py-1">
+            <div className="space-y-2.5 flex-1 flex flex-col justify-around py-1">
               {floorLevels.map((fl) => {
                 const isSelected = fl.level === selectedLevelNum;
                 return (
@@ -265,10 +265,10 @@ export default function TowerElevationVisualizer({ onOpenEnquiry }: TowerElevati
                     key={fl.level}
                     type="button"
                     onClick={() => setSelectedLevelNum(fl.level)}
-                    className={`relative w-full p-3 sm:p-3.5 rounded-2xl text-left transition-all duration-300 border flex items-center justify-between group overflow-hidden ${
+                    className={`relative w-full p-3.5 sm:p-4 rounded-2xl text-left transition-all duration-300 border flex items-center justify-between group overflow-hidden ${
                       isSelected
-                        ? 'bg-gradient-to-r from-white/10 to-white/5 border-[#C59B27] shadow-xl shadow-[#C59B27]/15 ring-1 ring-[#C59B27]/50'
-                        : 'bg-white/[0.02] border-white/5 hover:border-white/20 hover:bg-white/[0.05]'
+                        ? 'bg-gradient-to-r from-white/15 to-white/5 border-[#C59B27] shadow-xl shadow-[#C59B27]/15 ring-1 ring-[#C59B27]/50'
+                        : 'bg-white/[0.03] border-white/10 hover:border-white/25 hover:bg-white/[0.06]'
                     }`}
                   >
                     {/* Glowing Scanline Indicator when selected */}
@@ -276,33 +276,33 @@ export default function TowerElevationVisualizer({ onOpenEnquiry }: TowerElevati
                       <div className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[#00F2FE] via-[#C59B27] to-[#EAD07C]" />
                     )}
 
-                    <div className="pl-2">
+                    <div className="pl-2 min-w-0">
                       <div className="flex items-center space-x-2">
-                        <span className={`text-xs font-mono font-bold ${isSelected ? 'text-[#00F2FE]' : 'text-slate-400'}`}>
+                        <span className={`text-sm font-mono font-bold ${isSelected ? 'text-[#00F2FE]' : 'text-slate-300'}`}>
                           L{fl.level < 10 ? `0${fl.level}` : fl.level}
                         </span>
-                        <span className={`text-[11px] font-semibold tracking-wider uppercase truncate max-w-[170px] sm:max-w-[210px] ${
-                          isSelected ? 'text-white' : 'text-slate-300'
+                        <span className={`text-xs sm:text-sm font-semibold tracking-wide uppercase truncate max-w-[175px] sm:max-w-[215px] ${
+                          isSelected ? 'text-white' : 'text-slate-200'
                         }`}>
                           {fl.tierName}
                         </span>
                       </div>
-                      <div className="flex items-center space-x-2 text-[10px] text-slate-400 font-light mt-0.5 pl-6">
-                        <span>{fl.typology}</span>
+                      <div className="flex items-center space-x-2 text-xs text-slate-300 font-normal mt-1 pl-6">
+                        <span className="truncate max-w-[140px]">{fl.typology}</span>
                         <span>•</span>
-                        <span className="text-[#EAD07C] font-mono">{fl.altitudeFt} FT AGL</span>
+                        <span className="text-[#EAD07C] font-mono shrink-0">{fl.altitudeFt} FT</span>
                       </div>
                     </div>
 
                     <div className="shrink-0 flex items-center space-x-1.5">
-                      <span className={`text-[9px] px-2 py-0.5 rounded-full font-mono uppercase ${
+                      <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-mono uppercase ${
                         fl.progressPercent === 100
-                          ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                          : 'bg-amber-500/10 text-amber-300 border border-amber-500/20'
+                          ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                          : 'bg-amber-500/15 text-amber-200 border border-amber-500/30'
                       }`}>
                         {fl.progressPercent === 100 ? 'READY' : `${fl.progressPercent}%`}
                       </span>
-                      <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'text-[#00F2FE] translate-x-0.5' : 'text-slate-600'}`} />
+                      <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'text-[#00F2FE] translate-x-0.5' : 'text-slate-400'}`} />
                     </div>
                   </button>
                 );
@@ -310,17 +310,17 @@ export default function TowerElevationVisualizer({ onOpenEnquiry }: TowerElevati
             </div>
 
             {/* Bottom Regulatory Proof Pill */}
-            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-300 font-mono">
               <span className="flex items-center">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#C59B27] mr-1" />
-                <span>MahaRERA: P52100028912</span>
+                <ShieldCheck className="w-4 h-4 text-[#C59B27] mr-1.5" />
+                <span>MahaRERA: A52100010561</span>
               </span>
-              <span className="text-[#EAD07C]">Zero Brokerage</span>
+              <span className="text-[#EAD07C] font-semibold">0% Fee</span>
             </div>
           </div>
 
           {/* RIGHT COLUMN: Cyber-Luxury Visual Canvas & Floating Telemetry HUD */}
-          <div className="lg:col-span-8 relative rounded-3xl overflow-hidden border border-white/15 bg-black shadow-2xl flex flex-col min-h-[460px] sm:min-h-[580px]">
+          <div className="lg:col-span-8 relative rounded-3xl overflow-hidden border border-white/15 bg-black shadow-2xl flex flex-col min-h-[480px] sm:min-h-[600px]">
             {/* Visual Frame: Either 3D Tower Render OR Drone Balcony Elevation Panorama */}
             <div className="relative flex-1 w-full overflow-hidden">
               <Image
@@ -341,23 +341,23 @@ export default function TowerElevationVisualizer({ onOpenEnquiry }: TowerElevati
               <div className="absolute top-1/2 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#00F2FE] to-transparent shadow-[0_0_12px_#00F2FE] pointer-events-none" />
 
               {/* On-Screen Top Telemetry Status Badges */}
-              <div className="absolute top-4 inset-x-4 flex items-center justify-between z-20 pointer-events-none">
-                <div className="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[#00F2FE]/40 text-[#4FACFE] text-[10px] sm:text-xs font-mono font-semibold flex items-center space-x-2 pointer-events-auto">
+              <div className="absolute top-4 inset-x-4 flex flex-wrap items-center justify-between gap-2 z-20 pointer-events-none">
+                <div className="px-3.5 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-[#00F2FE]/45 text-[#4FACFE] text-xs sm:text-sm font-mono font-semibold flex items-center space-x-2 pointer-events-auto">
                   <span className="w-2 h-2 rounded-full bg-[#00F2FE] animate-ping" />
                   <span>LEVEL {activeLevel.level} TELEMETRY</span>
                   <span>•</span>
                   <span>ALTITUDE {activeLevel.altitudeFt} FT</span>
                 </div>
 
-                <div className="px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] sm:text-xs text-white font-mono flex items-center space-x-1.5 pointer-events-auto">
-                  <Compass className="w-3.5 h-3.5 text-[#C59B27]" />
+                <div className="px-3.5 py-1.5 rounded-full bg-black/85 backdrop-blur-md border border-white/25 text-xs sm:text-sm text-white font-mono flex items-center space-x-1.5 pointer-events-auto">
+                  <Compass className="w-4 h-4 text-[#C59B27]" />
                   <span>ORIENTATION: 285° WNW</span>
                 </div>
               </div>
 
               {/* View Mode Tag at Bottom-Left of Visual Canvas */}
               <div className="absolute bottom-4 left-4 z-20 pointer-events-none">
-                <span className="px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-[10px] font-mono text-slate-300">
+                <span className="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-xs font-mono text-slate-200">
                   {viewMode === '3D_HUD' ? '3D ARCHITECTURAL SLAB SCAN' : 'SIMULATED DRONE BALCONY VISTA'}
                 </span>
               </div>
@@ -367,60 +367,60 @@ export default function TowerElevationVisualizer({ onOpenEnquiry }: TowerElevati
             <div className="p-5 sm:p-7 bg-[#040B18]/95 backdrop-blur-2xl border-t border-white/10 space-y-4 relative z-20">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
-                  <div className="flex items-center space-x-2 text-[10px] font-mono uppercase text-[#00F2FE] mb-1">
-                    <HardHat className="w-3.5 h-3.5 text-[#C59B27]" />
+                  <div className="flex items-center space-x-2 text-xs sm:text-sm font-mono uppercase text-[#4FACFE] mb-1">
+                    <HardHat className="w-4 h-4 text-[#C59B27]" />
                     <span>{activeLevel.stage}</span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-serif text-white font-normal">
+                  <h3 className="text-2xl sm:text-3xl font-serif text-white font-medium">
                     {activeLevel.typology} — {activeLevel.tierName}
                   </h3>
                 </div>
 
                 <div className="text-left md:text-right">
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider block">
+                  <span className="text-xs text-slate-300 uppercase tracking-wider block">
                     Starting Pre-Launch Tranche
                   </span>
-                  <span className="text-xl sm:text-2xl font-serif text-[#EAD07C] font-semibold">
+                  <span className="text-2xl sm:text-3xl font-serif text-[#EAD07C] font-semibold">
                     {activeLevel.priceStarting}
                   </span>
                 </div>
               </div>
 
               {/* 4 Core Architectural Telemetry Chips */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 py-2 border-y border-white/10">
-                <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5">
-                  <span className="text-[9px] uppercase tracking-wider text-slate-400 block mb-0.5 font-mono">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3 border-y border-white/10">
+                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                  <span className="text-xs uppercase tracking-wider text-slate-300 block mb-1 font-mono">
                     Carpet Area
                   </span>
-                  <span className="text-xs sm:text-sm font-semibold text-white font-mono">
+                  <span className="text-sm sm:text-base font-semibold text-white font-mono">
                     {activeLevel.carpetArea}
                   </span>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5">
-                  <span className="text-[9px] uppercase tracking-wider text-slate-400 block mb-0.5 font-mono">
+                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                  <span className="text-xs uppercase tracking-wider text-slate-300 block mb-1 font-mono">
                     Clear Ceiling
                   </span>
-                  <span className="text-xs sm:text-sm font-semibold text-[#00F2FE] font-mono">
+                  <span className="text-sm sm:text-base font-semibold text-[#4FACFE] font-mono">
                     {activeLevel.ceilingHeight}
                   </span>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5">
-                  <span className="text-[9px] uppercase tracking-wider text-slate-400 block mb-0.5 font-mono">
+                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                  <span className="text-xs uppercase tracking-wider text-slate-300 block mb-1 font-mono">
                     Structural Status
                   </span>
-                  <span className="text-xs sm:text-sm font-semibold text-[#EAD07C] flex items-center space-x-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                  <span className="text-sm sm:text-base font-semibold text-[#EAD07C] flex items-center space-x-1.5">
+                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
                     <span>{activeLevel.progressPercent}% Built</span>
                   </span>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5">
-                  <span className="text-[9px] uppercase tracking-wider text-slate-400 block mb-0.5 font-mono">
+                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                  <span className="text-xs uppercase tracking-wider text-slate-300 block mb-1 font-mono">
                     Client Brokerage
                   </span>
-                  <span className="text-xs sm:text-sm font-semibold text-emerald-400 font-mono">
+                  <span className="text-sm sm:text-base font-semibold text-emerald-400 font-mono">
                     0% Commission
                   </span>
                 </div>
@@ -428,8 +428,8 @@ export default function TowerElevationVisualizer({ onOpenEnquiry }: TowerElevati
 
               {/* View Highlights & Decisive Actions */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
-                <p className="text-xs text-slate-300 font-light truncate max-w-md">
-                  <span className="text-[#C59B27] font-semibold mr-1.5">Horizon:</span>
+                <p className="text-sm sm:text-base text-slate-200 font-normal truncate max-w-md">
+                  <span className="text-[#EAD07C] font-semibold mr-1.5">Horizon:</span>
                   {activeLevel.orientation}
                 </p>
 
@@ -439,19 +439,19 @@ export default function TowerElevationVisualizer({ onOpenEnquiry }: TowerElevati
                     onClick={() =>
                       setViewMode(viewMode === '3D_HUD' ? 'DRONE_BALCONY' : '3D_HUD')
                     }
-                    className="flex-1 sm:flex-initial px-4 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200 transition-all flex items-center justify-center space-x-1.5"
+                    className="flex-1 sm:flex-initial px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-xs sm:text-sm text-white transition-all flex items-center justify-center space-x-1.5"
                   >
-                    <Eye className="w-3.5 h-3.5 text-[#00F2FE]" />
+                    <Eye className="w-4 h-4 text-[#00F2FE]" />
                     <span>{viewMode === '3D_HUD' ? 'View Drone Vista' : 'View Tower HUD'}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleEnquiry()}
-                    className="flex-1 sm:flex-initial px-6 py-2.5 rounded-full gold-shimmer-btn text-[#040B18] text-xs font-bold tracking-wider uppercase transition-all hover:scale-105 active:scale-95 flex items-center justify-center space-x-1.5 shadow-lg shadow-[#C59B27]/25"
+                    className="flex-1 sm:flex-initial px-6 py-2.5 rounded-full gold-shimmer-btn text-[#040B18] text-xs sm:text-sm font-bold tracking-wider uppercase transition-all hover:scale-105 active:scale-95 flex items-center justify-center space-x-1.5 shadow-lg shadow-[#C59B27]/25"
                   >
                     <span>Reserve Hardhat Visit</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
