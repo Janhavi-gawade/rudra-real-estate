@@ -24,6 +24,7 @@ export default function CinematicVideosSection({ onOpenEnquiry }: CinematicVideo
   const [videosList, setVideosList] = useState<CinemaVideoItem[]>(animationVideos.videos);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
   const [isMuted, setIsMuted] = useState(true);
+  const [isPortrait, setIsPortrait] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const { ref: sectionRef, isVisible } = useScrollReveal({ threshold: 0.1 });
@@ -61,6 +62,7 @@ export default function CinematicVideosSection({ onOpenEnquiry }: CinematicVideo
   };
 
   const handleVideoSelect = (index: number) => {
+    setIsPortrait(false);
     setActiveVideoIndex(index);
   };
 
@@ -92,9 +94,42 @@ export default function CinematicVideosSection({ onOpenEnquiry }: CinematicVideo
           </p>
         </div>
 
-        {/* Video Cinema Player (Supports BOTH Local/Hosted MP4 Videos & YouTube Links) */}
-        <div className={`relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#C59B27]/45 bg-black shadow-2xl reveal-scale ${isVisible ? 'is-visible' : ''}`}>
-          <div className="relative aspect-video w-full max-h-[72vh] bg-black">
+        {/* Video Cinema Player (Adapts automatically for Portrait 9:16 Reels OR Landscape 16:9 Tours with Zero Cropping) */}
+        <div className={`relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#C59B27]/45 bg-[#02060F] shadow-2xl reveal-scale ${isVisible ? 'is-visible' : ''}`}>
+          {/* Top Controls Bar (Placed above/cleanly outside video center so speaker is never blocked) */}
+          <div className="px-4 sm:px-6 py-3 bg-[#061024] border-b border-white/10 flex items-center justify-between gap-3">
+            <span className="px-3.5 py-1 rounded-full bg-[#C59B27]/15 border border-[#C59B27]/45 text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#EAD07C]">
+              {activeVideo.tag}
+            </span>
+
+            <button
+              type="button"
+              onClick={toggleMute}
+              className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/25 transition-all flex items-center space-x-1.5 text-xs sm:text-sm cursor-pointer"
+              aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
+            >
+              {isMuted ? (
+                <>
+                  <VolumeX className="w-4 h-4 text-slate-200" />
+                  <span className="text-slate-200">Unmute</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-4 h-4 text-[#EAD07C]" />
+                  <span className="text-[#EAD07C]">Audio On</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {/* Adaptive Cinema Stage */}
+          <div
+            className={`relative w-full bg-black flex items-center justify-center ${
+              isPortrait
+                ? 'py-4 sm:py-6 px-3 h-[78vh] min-h-[540px] max-h-[820px]'
+                : 'aspect-video max-h-[78vh]'
+            }`}
+          >
             {activeVideo.videoUrl ? (
               <video
                 ref={videoRef}
@@ -105,7 +140,19 @@ export default function CinematicVideosSection({ onOpenEnquiry }: CinematicVideo
                 loop
                 playsInline
                 controls
-                className="w-full h-full object-cover"
+                onLoadedMetadata={(e) => {
+                  const vid = e.currentTarget;
+                  if (vid.videoHeight > vid.videoWidth) {
+                    setIsPortrait(true);
+                  } else {
+                    setIsPortrait(false);
+                  }
+                }}
+                className={
+                  isPortrait
+                    ? 'h-full w-auto max-w-full object-contain rounded-xl shadow-2xl border border-white/10'
+                    : 'w-full h-full object-contain'
+                }
               />
             ) : activeVideo.youtubeId ? (
               <iframe
@@ -117,32 +164,6 @@ export default function CinematicVideosSection({ onOpenEnquiry }: CinematicVideo
                 className="w-full h-full border-0"
               />
             ) : null}
-
-            {/* Video Controls Bar */}
-            <div className="absolute top-3 sm:top-5 inset-x-3 sm:inset-x-6 flex items-center justify-between pointer-events-none z-20">
-              <span className="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[#C59B27]/45 text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#EAD07C] pointer-events-auto">
-                {activeVideo.tag}
-              </span>
-
-              <button
-                type="button"
-                onClick={toggleMute}
-                className="px-3.5 py-1.5 rounded-full bg-black/80 hover:bg-black/95 text-white backdrop-blur-md border border-white/25 transition-all flex items-center space-x-1.5 text-xs sm:text-sm pointer-events-auto cursor-pointer"
-                aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
-              >
-                {isMuted ? (
-                  <>
-                    <VolumeX className="w-4 h-4 text-slate-200" />
-                    <span className="text-slate-200">Unmute</span>
-                  </>
-                ) : (
-                  <>
-                    <Volume2 className="w-4 h-4 text-[#EAD07C]" />
-                    <span className="text-[#EAD07C]">Audio On</span>
-                  </>
-                )}
-              </button>
-            </div>
           </div>
 
           {/* Clean Part Selector Tabs */}
