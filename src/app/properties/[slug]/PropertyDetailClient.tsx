@@ -111,7 +111,7 @@ export default function PropertyDetailClient({
   )} in ${property.locality}). Please share full details and brochure.`;
 
   return (
-    <div className="bg-[#FAF8F5] min-h-screen pb-20">
+    <div className="bg-[#FAF8F5] text-slate-900 min-h-screen pt-16 sm:pt-20 pb-20">
       {/* Lightbox full-screen viewer */}
       {lightboxOpen && (
         <div className="fixed inset-0 z-50 bg-black/95 flex flex-col justify-between p-4 backdrop-blur-md">
@@ -267,6 +267,40 @@ export default function PropertyDetailClient({
             </div>
           )}
         </div>
+
+        {/* Property Walkthrough Video (when added in Admin) */}
+        {property.videoUrl && (
+          <div className="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm p-4 sm:p-6 mb-10">
+            <h3 className="text-base font-bold font-serif text-[#08183A] mb-3 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#C59B27]" />
+              <span>Property Walkthrough Video</span>
+            </h3>
+            <div className="relative w-full aspect-video max-h-[75vh] rounded-2xl overflow-hidden bg-black flex items-center justify-center">
+              {/(?:youtube\.com|youtu\.be)/i.test(property.videoUrl) ||
+              /^[a-zA-Z0-9_-]{11}$/.test(property.videoUrl) ? (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${
+                    property.videoUrl.match(
+                      /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+                    )?.[1] || property.videoUrl
+                  }?rel=0&playsinline=1`}
+                  title={`${property.title} Walkthrough`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              ) : (
+                <video
+                  src={property.videoUrl}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-contain"
+                />
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Two-Column Details & Contact Form */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">

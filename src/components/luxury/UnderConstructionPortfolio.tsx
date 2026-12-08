@@ -56,6 +56,14 @@ function mapDbPropertyToProject(prop: any) {
     priceStarting = formatPrice(prop.price);
   }
 
+  const rawVideo = (prop.videoUrl || '').trim();
+  const ytMatch = rawVideo.match(
+    /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  const isBareYtId = /^[a-zA-Z0-9_-]{11}$/.test(rawVideo);
+  const youtubeId = ytMatch ? ytMatch[1] : isBareYtId ? rawVideo : rawVideo ? undefined : 'peTnFrq3oEA';
+  const videoUrl = !ytMatch && !isBareYtId && rawVideo ? rawVideo : undefined;
+
   return {
     id: prop.id || prop.propertyCode || `proj-${Math.random()}`,
     name: prop.title,
@@ -68,7 +76,8 @@ function mapDbPropertyToProject(prop: any) {
     priceStarting: priceStarting ? `${priceStarting}*` : 'Price On Request',
     reraNumber: prop.reraNumber || 'A52100010561',
     imageUrl,
-    youtubeId: prop.videoUrl || 'peTnFrq3oEA',
+    youtubeId,
+    videoUrl,
     description:
       prop.description ||
       'Exclusive luxury residence in prime Pune corridor advised by Rudra Property Consultancy.',

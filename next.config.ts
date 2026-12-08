@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/properties',
-        destination: '/#project-plans',
+        destination: '/#under-construction-portfolio',
         permanent: false,
       },
       {

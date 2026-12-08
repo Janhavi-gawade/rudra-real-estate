@@ -193,7 +193,7 @@ export async function uploadToCloudinary(
   if (isVideo && file.size > CLOUDINARY_FREE_MAX_VIDEO_BYTES) {
     const mb = (file.size / (1024 * 1024)).toFixed(1);
     throw new Error(
-      `"${file.name}" is ${mb} MB. Cloudinary Free Tier allows up to 100 MB per video. Compress or record in 1080p/720p MP4 under 100 MB, then upload again.`
+      `"${file.name}" is ${mb} MB (Cloudinary Free Tier limit is 100 MB). Solution: Upload the video to YouTube as "Unlisted" (no size limit) and paste the YouTube link in Option B / URL box, OR compress to MP4 under 100 MB.`
     );
   }
 

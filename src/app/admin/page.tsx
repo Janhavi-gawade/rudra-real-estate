@@ -76,8 +76,7 @@ export default function AdminDashboardPage() {
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [editingProperty, setEditingProperty] = useState<PropertyItem | null>(null);
 
-  // New Property Form state
-  const [newProp, setNewProp] = useState({
+  const EMPTY_PROPERTY_FORM = {
     title: '',
     listingType: 'BUY',
     propertyType: 'Apartment',
@@ -96,12 +95,19 @@ export default function AdminDashboardPage() {
     address: 'Keshav Nagar, Mundhwa, Pune',
     landmark: '',
     reraNumber: '',
+    videoUrl: '',
     isFeatured: false,
     description: '',
     images: [] as { url: string; caption?: string }[],
-  });
+  };
+
+  // New / Edit Property Form state
+  const [newProp, setNewProp] = useState(EMPTY_PROPERTY_FORM);
 
   const [uploadingImages, setUploadingImages] = useState(false);
+  const [uploadingPropVideo, setUploadingPropVideo] = useState(false);
+  const [propVideoProgress, setPropVideoProgress] = useState(0);
+  const [propVideoError, setPropVideoError] = useState('');
   const [savingProperty, setSavingProperty] = useState(false);
 
   // Check auth and fetch data
@@ -235,7 +241,49 @@ export default function AdminDashboardPage() {
     }
   };
 
-  // Save New Property
+  const openAddPropertyModal = () => {
+    setEditingProperty(null);
+    setNewProp(EMPTY_PROPERTY_FORM);
+    setImageUploadError('');
+    setPropVideoError('');
+    setAddModalOpen(true);
+  };
+
+  const openEditPropertyModal = (prop: PropertyItem) => {
+    setEditingProperty(prop);
+    setNewProp({
+      title: prop.title || '',
+      listingType: prop.listingType || 'BUY',
+      propertyType: prop.propertyType || 'Apartment',
+      bhk: String(prop.bhk || 2),
+      price: prop.price ? String(prop.price) : '',
+      priceDisplay: prop.priceDisplay || '',
+      carpetArea: prop.carpetArea ? String(prop.carpetArea) : '',
+      bedrooms: String(prop.bedrooms || prop.bhk || 2),
+      bathrooms: String(prop.bathrooms || 2),
+      balconies: String(prop.balconies ?? 1),
+      floor: prop.floor || '',
+      furnishing: prop.furnishing || 'Semi-Furnished',
+      possessionStatus: prop.possessionStatus || 'Ready to Move',
+      possessionDate: prop.possessionDate || 'Immediate',
+      locality: prop.locality || 'Keshav Nagar',
+      address: prop.address || '',
+      landmark: prop.landmark || '',
+      reraNumber: prop.reraNumber || '',
+      videoUrl: prop.videoUrl || '',
+      isFeatured: Boolean(prop.isFeatured),
+      description: prop.description || '',
+      images: (prop.images || []).map((img) => ({
+        url: img.url,
+        caption: img.caption || undefined,
+      })),
+    });
+    setImageUploadError('');
+    setPropVideoError('');
+    setAddModalOpen(true);
+  };
+
+  // Save New or Edited Property
   const handleCreateProperty = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newProp.title || !newProp.price) {
@@ -245,43 +293,78 @@ export default function AdminDashboardPage() {
 
     setSavingProperty(true);
     try {
-      const res = await fetch('/api/properties', {
-        method: 'POST',
+      const isEditing = Boolean(editingProperty);
+      const url = isEditing ? `/api/properties/${editingProperty!.id}` : '/api/properties';
+      const method = isEditing ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newProp),
       });
 
-      if (!res.ok) throw new Error('Failed to create listing');
+      if (!res.ok) throw new Error(isEditing ? 'Failed to update listing' : 'Failed to create listing');
       setAddModalOpen(false);
-      // Reset form
-      setNewProp({
-        title: '',
-        listingType: 'BUY',
-        propertyType: 'Apartment',
-        bhk: '2',
-        price: '',
-        priceDisplay: '',
-        carpetArea: '',
-        bedrooms: '2',
-        bathrooms: '2',
-        balconies: '1',
-        floor: '',
-        furnishing: 'Semi-Furnished',
-        possessionStatus: 'Ready to Move',
-        possessionDate: 'Immediate',
-        locality: 'Keshav Nagar',
-        address: 'Keshav Nagar, Mundhwa, Pune',
-        landmark: '',
-        reraNumber: '',
-        isFeatured: false,
-        description: '',
-        images: [],
-      });
+      setEditingProperty(null);
+      setNewProp(EMPTY_PROPERTY_FORM);
+      setPropVideoError('');
+      setImageUploadError('');
       await loadData();
     } catch (err: any) {
-      alert(err.message || 'Error creating property');
+      alert(err.message || 'Error saving property');
     } finally {
       setSavingProperty(false);
+    }
+  };
+
+  // Property Walkthrough Video Upload Handler (works locally via /api/upload or via Cloudinary on Vercel)
+  const handlePropertyVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setPropVideoError('');
+    setPropVideoProgress(0);
+
+    if (isCloudinaryConfigured()) {
+      setUploadingPropVideo(true);
+      try {
+        const res = await uploadToCloudinary(file, (pct) => setPropVideoProgress(pct));
+        setNewProp((prev) => ({ ...prev, videoUrl: res.url }));
+      } catch (err: any) {
+        setPropVideoError(err?.message || 'Failed to upload video to Cloudinary.');
+      } finally {
+        setUploadingPropVideo(false);
+      }
+      return;
+    }
+
+    const isRemoteHost =
+      typeof window !== 'undefined' &&
+      !['localhost', '127.0.0.1'].includes(window.location.hostname);
+
+    if (isRemoteHost) {
+      setPropVideoError(
+        'Cloud upload is not configured yet on Vercel. Upload locally on localhost:3000/admin, or configure Cloudinary in the 3D Cinema Videos tab, or paste a video link below.'
+      );
+      e.target.value = '';
+      return;
+    }
+
+    setUploadingPropVideo(true);
+    const formData = new FormData();
+    formData.append('files', file);
+
+    try {
+      const res = await fetch('/api/upload', { method: 'POST', body: formData });
+      if (!res.ok) throw new Error(`Upload failed (HTTP ${res.status})`);
+      const data = await res.json();
+      if (data.urls?.[0]) {
+        setNewProp((prev) => ({ ...prev, videoUrl: data.urls[0] }));
+      }
+    } catch (err: any) {
+      setPropVideoError(err?.message || 'Failed to upload video file.');
+    } finally {
+      setUploadingPropVideo(false);
     }
   };
 
@@ -393,8 +476,14 @@ export default function AdminDashboardPage() {
   // Save Cinema Video to Database
   const handleAddCinemaVideo = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newVideo.title.trim() || !newVideo.videoInput.trim()) {
-      alert('Please provide a video title and upload a video or enter a video URL/path.');
+    if (!newVideo.title.trim()) {
+      setVideoUploadError('Please enter a Video Title.');
+      return;
+    }
+    if (!newVideo.videoInput.trim()) {
+      setVideoUploadError(
+        'Please wait for Option A video upload to succeed (under 100 MB on Cloudinary) or paste a video link in Option B.'
+      );
       return;
     }
 
@@ -583,7 +672,7 @@ export default function AdminDashboardPage() {
 
           {activeTab === 'properties' && (
             <button
-              onClick={() => setAddModalOpen(true)}
+              onClick={openAddPropertyModal}
               className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#C59B27] via-[#E0B345] to-[#B2881E] text-[#050E21] text-xs font-bold flex items-center space-x-1.5 shadow-md hover:brightness-110 transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
@@ -643,9 +732,16 @@ export default function AdminDashboardPage() {
                               />
                             </div>
                             <div>
-                              <span className="font-mono text-[10px] text-[#C59B27] block">
-                                {p.propertyCode}
-                              </span>
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-mono text-[10px] text-[#C59B27]">
+                                  {p.propertyCode}
+                                </span>
+                                {p.videoUrl && (
+                                  <span className="px-1.5 py-0.2 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/80 text-[9px] font-semibold">
+                                    Video ✓
+                                  </span>
+                                )}
+                              </div>
                               <Link
                                 href={`/properties/${p.slug || p.id}`}
                                 target="_blank"
@@ -674,7 +770,15 @@ export default function AdminDashboardPage() {
                             </span>
                           </td>
                           <td className="py-3 px-4 font-mono">{p.viewsCount}</td>
-                          <td className="py-3 px-4 text-right space-x-2">
+                          <td className="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                            <button
+                              type="button"
+                              onClick={() => openEditPropertyModal(p)}
+                              className="p-1.5 rounded bg-[#C59B27]/15 hover:bg-[#C59B27]/30 text-[#EAD07C] border border-[#C59B27]/40 cursor-pointer"
+                              title="Edit property, photos & video"
+                            >
+                              <Edit className="w-3.5 h-3.5" />
+                            </button>
                             <Link
                               href={`/properties/${p.slug || p.id}`}
                               target="_blank"
@@ -684,6 +788,7 @@ export default function AdminDashboardPage() {
                               <Eye className="w-3.5 h-3.5" />
                             </Link>
                             <button
+                              type="button"
                               onClick={() => handleDeleteProperty(p.id)}
                               className="p-1.5 rounded bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-800 cursor-pointer"
                               title="Delete Listing"
@@ -959,24 +1064,30 @@ export default function AdminDashboardPage() {
 
                 <div>
                   <label className="block text-slate-300 font-semibold mb-1">
-                    Option B: Direct Video Path or Hosted URL *
+                    Option B: YouTube Link (Unlisted/Public) or Video URL (Optional if uploaded above)
                   </label>
                   <input
                     type="text"
-                    required
-                    placeholder="/videos/my-video-1.mp4 or https://.../video.mp4"
+                    placeholder="https://youtu.be/... or https://youtube.com/watch?v=... or /videos/tour.mp4"
                     value={newVideo.videoInput}
                     onChange={(e) => setNewVideo({ ...newVideo, videoInput: e.target.value })}
                     className="w-full px-3 py-2 bg-[#050E21] border border-slate-700 rounded-xl outline-none font-mono"
                   />
+                  <p className="text-[11px] text-slate-400 mt-1">
+                    Video over 100 MB? Upload it to YouTube as <strong className="text-slate-200">Unlisted</strong> (no size limit) and paste the link here.
+                  </p>
                 </div>
 
                 <button
                   type="submit"
-                  disabled={savingCinemaVideo}
-                  className="w-full py-3 rounded-xl font-bold text-xs text-[#050E21] bg-gradient-to-r from-[#C59B27] via-[#E0B345] to-[#B2881E] hover:brightness-110 shadow-lg cursor-pointer"
+                  disabled={savingCinemaVideo || uploadingVideoFile}
+                  className="w-full py-3 rounded-xl font-bold text-xs text-[#050E21] bg-gradient-to-r from-[#C59B27] via-[#E0B345] to-[#B2881E] hover:brightness-110 shadow-lg cursor-pointer disabled:opacity-60"
                 >
-                  {savingCinemaVideo ? 'Publishing Video...' : 'Add to 3D Cinema Section'}
+                  {uploadingVideoFile
+                    ? `Uploading Video (${videoUploadProgress}%)...`
+                    : savingCinemaVideo
+                      ? 'Publishing Video...'
+                      : 'Add to 3D Cinema Section'}
                 </button>
               </form>
             </div>
@@ -1044,17 +1155,23 @@ export default function AdminDashboardPage() {
         )}
       </div>
 
-      {/* ADD NEW PROPERTY MODAL */}
+      {/* ADD / EDIT PROPERTY MODAL */}
       {addModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
           <div className="bg-[#08183A] w-full max-w-2xl rounded-3xl border border-[#0D224D] shadow-2xl p-6 max-h-[90vh] overflow-y-auto text-white">
             <div className="flex items-center justify-between pb-4 border-b border-[#0D224D] mb-4">
               <h2 className="text-lg font-bold font-serif text-white">
-                Add New Luxury Property Listing
+                {editingProperty
+                  ? `Edit Property (${editingProperty.propertyCode})`
+                  : 'Add New Luxury Property Listing'}
               </h2>
               <button
-                onClick={() => setAddModalOpen(false)}
-                className="p-1 rounded-full text-slate-400 hover:text-white"
+                type="button"
+                onClick={() => {
+                  setAddModalOpen(false);
+                  setEditingProperty(null);
+                }}
+                className="p-1 rounded-full text-slate-400 hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1205,16 +1322,69 @@ export default function AdminDashboardPage() {
                     {newProp.images.map((img, i) => (
                       <div
                         key={i}
-                        className="relative w-20 h-16 rounded-lg overflow-hidden border border-slate-600 shrink-0"
+                        className="relative w-20 h-16 rounded-lg overflow-hidden border border-slate-600 shrink-0 group"
                       >
                         <Image src={img.url} alt="Uploaded" fill className="object-cover" />
                         <span className="absolute top-1 left-1 bg-black/60 text-[9px] px-1 rounded text-white">
                           #{i + 1}
                         </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setNewProp((prev) => ({
+                              ...prev,
+                              images: prev.images.filter((_, idx) => idx !== i),
+                            }))
+                          }
+                          className="absolute top-1 right-1 bg-rose-600 text-white rounded-full p-0.5 opacity-90 hover:opacity-100 cursor-pointer"
+                          title="Remove photo"
+                        >
+                          <X className="w-2.5 h-2.5" />
+                        </button>
                       </div>
                     ))}
                   </div>
                 )}
+              </div>
+
+              {/* Property Video Upload / URL Section */}
+              <div className="p-4 rounded-2xl bg-[#050E21] border border-slate-700 space-y-3">
+                <label className="block text-slate-300 font-semibold">
+                  Property Walkthrough Video (Optional — File &lt;100 MB, YouTube Link, or URL)
+                </label>
+                <input
+                  type="file"
+                  accept="video/mp4,video/webm,video/quicktime,video/*"
+                  onChange={handlePropertyVideoUpload}
+                  className="block w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#C59B27] file:text-[#050E21] hover:file:brightness-110 cursor-pointer"
+                />
+                {uploadingPropVideo && (
+                  <div className="space-y-1">
+                    <p className="text-xs text-[#EAD07C]">
+                      Uploading property video... {cloudReady ? `${propVideoProgress}%` : ''}
+                    </p>
+                    {cloudReady && (
+                      <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-[#C59B27] transition-all"
+                          style={{ width: `${propVideoProgress}%` }}
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
+                {propVideoError && (
+                  <p className="text-[11px] text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg p-2 leading-relaxed">
+                    {propVideoError}
+                  </p>
+                )}
+                <input
+                  type="text"
+                  placeholder="Or paste YouTube Unlisted/Public link (for >100 MB videos) or video URL"
+                  value={newProp.videoUrl}
+                  onChange={(e) => setNewProp({ ...newProp, videoUrl: e.target.value })}
+                  className="w-full px-3 py-2 bg-[#08183A] border border-slate-700 rounded-xl outline-none font-mono text-xs"
+                />
               </div>
 
               <div>
@@ -1254,10 +1424,20 @@ export default function AdminDashboardPage() {
 
               <button
                 type="submit"
-                disabled={savingProperty}
-                className="w-full py-3 rounded-xl font-bold text-xs text-[#050E21] bg-gradient-to-r from-[#C59B27] via-[#E0B345] to-[#B2881E] hover:brightness-110 shadow-lg cursor-pointer transition-all"
+                disabled={savingProperty || uploadingImages || uploadingPropVideo}
+                className="w-full py-3 rounded-xl font-bold text-xs text-[#050E21] bg-gradient-to-r from-[#C59B27] via-[#E0B345] to-[#B2881E] hover:brightness-110 shadow-lg cursor-pointer transition-all disabled:opacity-60"
               >
-                {savingProperty ? 'Publishing Property...' : 'Save & Publish to Live Website'}
+                {uploadingImages
+                  ? 'Uploading Photos...'
+                  : uploadingPropVideo
+                    ? `Uploading Video (${propVideoProgress}%)...`
+                    : savingProperty
+                      ? editingProperty
+                        ? 'Saving Changes...'
+                        : 'Publishing Property...'
+                      : editingProperty
+                        ? 'Save Property Changes'
+                        : 'Save & Publish to Live Website'}
               </button>
             </form>
           </div>

@@ -8,9 +8,14 @@ export async function GET(
   try {
     const { id } = await params;
 
+    const orConditions: any[] = [{ slug: id }, { propertyCode: id }];
+    if (/^[a-fA-F0-9]{24}$/.test(id)) {
+      orConditions.push({ id });
+    }
+
     const property = await prisma.property.findFirst({
       where: {
-        OR: [{ id }, { slug: id }, { propertyCode: id }],
+        OR: orConditions,
       },
       include: {
         images: {
@@ -48,6 +53,10 @@ export async function PUT(
 ) {
   try {
     const { id } = await params;
+    if (!/^[a-fA-F0-9]{24}$/.test(id)) {
+      return NextResponse.json({ error: 'Invalid property ID' }, { status: 400 });
+    }
+
     const body = await request.json();
 
     const {
@@ -59,34 +68,74 @@ export async function PUT(
       price,
       priceDisplay,
       carpetArea,
+      bedrooms,
+      bathrooms,
+      balconies,
+      floor,
       furnishing,
       possessionStatus,
+      possessionDate,
       locality,
       address,
+      landmark,
+      reraNumber,
+      videoUrl,
       status,
       isFeatured,
+      images,
     } = body;
+
+    let imageUpdate: any = undefined;
+    if (Array.isArray(images)) {
+      const validImages = images
+        .filter((img: any) => typeof img?.url === 'string' && img.url.trim().length > 0)
+        .map((img: any, index: number) => ({
+          url: img.url.trim(),
+          caption: img.caption || title || 'Property Photo',
+          isCover: index === 0,
+          sortOrder: index,
+        }));
+
+      await prisma.propertyImage.deleteMany({ where: { propertyId: id } });
+      if (validImages.length > 0) {
+        imageUpdate = { create: validImages };
+      }
+    }
+
+    const parsedBhk = bhk ? parseInt(bhk) : undefined;
+    const parsedBedrooms = bedrooms ? parseInt(bedrooms) : parsedBhk;
 
     const updated = await prisma.property.update({
       where: { id },
       data: {
-        title: title || undefined,
-        description: description || undefined,
+        title: title !== undefined ? title.trim() : undefined,
+        description: description !== undefined ? description : undefined,
         listingType: listingType || undefined,
         propertyType: propertyType || undefined,
-        bhk: bhk ? parseInt(bhk) : undefined,
-        price: price ? parseFloat(price) : undefined,
-        priceDisplay: priceDisplay !== undefined ? priceDisplay : undefined,
+        bhk: parsedBhk,
+        bedrooms: parsedBedrooms,
+        bathrooms: bathrooms ? parseInt(bathrooms) : undefined,
+        balconies: balconies !== undefined && balconies !== '' ? parseInt(balconies) : undefined,
+        floor: floor !== undefined ? (floor?.trim() || null) : undefined,
+        price: price !== undefined && price !== '' ? parseFloat(price) : undefined,
+        priceDisplay: priceDisplay !== undefined ? (priceDisplay?.trim() || null) : undefined,
         carpetArea: carpetArea ? parseInt(carpetArea) : undefined,
         furnishing: furnishing || undefined,
         possessionStatus: possessionStatus || undefined,
+        possessionDate: possessionDate !== undefined ? (possessionDate?.trim() || null) : undefined,
         locality: locality || undefined,
-        address: address || undefined,
+        address: address !== undefined ? address : undefined,
+        landmark: landmark !== undefined ? (landmark?.trim() || null) : undefined,
+        reraNumber: reraNumber !== undefined ? (reraNumber?.trim() || null) : undefined,
+        videoUrl: videoUrl !== undefined ? (videoUrl?.trim() || null) : undefined,
         status: status || undefined,
         isFeatured: isFeatured !== undefined ? Boolean(isFeatured) : undefined,
+        images: imageUpdate,
       },
       include: {
-        images: true,
+        images: {
+          orderBy: { sortOrder: 'asc' },
+        },
       },
     });
 

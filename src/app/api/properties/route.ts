@@ -117,6 +117,7 @@ export async function POST(request: Request) {
       landmark,
       reraNumber,
       isFeatured,
+      videoUrl,
       images,
       amenities,
     } = body;
@@ -128,15 +129,31 @@ export async function POST(request: Request) {
       );
     }
 
-    // Auto-generate unique code & slug
-    const count = await prisma.property.count();
-    const propertyCode = `RP-${101 + count}`;
-    const slug = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${propertyCode.toLowerCase()}`;
+    // Safely generate a guaranteed-unique property code & slug (avoids collision after deletions)
+    const existingProps = await prisma.property.findMany({
+      select: { propertyCode: true },
+    });
+    let maxNum = 100;
+    for (const p of existingProps) {
+      const m = p.propertyCode?.match(/RP-(\d+)/i);
+      if (m) {
+        const n = parseInt(m[1], 10);
+        if (n > maxNum) maxNum = n;
+      }
+    }
+    const propertyCode = `RP-${maxNum + 1}`;
+    const cleanTitleSlug = title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    const slug = `${cleanTitleSlug || 'property'}-${propertyCode.toLowerCase()}`;
+
+    const cleanImages = (images || []).filter((img: any) => img?.url?.trim());
 
     const property = await prisma.property.create({
       data: {
         propertyCode,
-        title,
+        title: title.trim(),
         slug,
         description: description || 'Exclusive luxury property presented by Rudra Property Consultancy.',
         listingType: listingType || 'BUY',
@@ -157,12 +174,13 @@ export async function POST(request: Request) {
         address: address || `${locality}, Pune`,
         landmark: landmark || null,
         reraNumber: reraNumber || null,
+        videoUrl: videoUrl?.trim() || null,
         isFeatured: Boolean(isFeatured),
         isVerified: true,
         status: 'AVAILABLE',
         images: {
-          create: (images || []).map((img: any, idx: number) => ({
-            url: img.url,
+          create: cleanImages.map((img: any, idx: number) => ({
+            url: img.url.trim(),
             caption: img.caption || title,
             isCover: idx === 0,
             sortOrder: idx,

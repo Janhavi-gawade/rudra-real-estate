@@ -167,7 +167,7 @@ export default function ProjectExplorerModal({
                   <span>Photos ({gallery.length})</span>
                 </button>
 
-                {currentProject.youtubeId && (
+                {(currentProject.videoUrl || currentProject.youtubeId) && (
                   <button
                     type="button"
                     onClick={() => setActiveMediaTab('VIDEO')}
@@ -178,7 +178,7 @@ export default function ProjectExplorerModal({
                     }`}
                   >
                     <Play className="w-3.5 h-3.5" />
-                    <span>3D Virtual Tour</span>
+                    <span>Property Video</span>
                   </button>
                 )}
               </div>
@@ -207,6 +207,14 @@ export default function ProjectExplorerModal({
                     Photo {activePhotoIndex + 1} of {gallery.length}
                   </div>
                 </>
+              ) : currentProject.videoUrl ? (
+                <video
+                  src={currentProject.videoUrl}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="w-full h-full object-contain"
+                />
               ) : (
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${currentProject.youtubeId}?autoplay=1&mute=0&controls=1&rel=0&playsinline=1`}
