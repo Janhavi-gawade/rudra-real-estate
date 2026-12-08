@@ -52,6 +52,7 @@ export default function AdminDashboardPage() {
     duration: '2:00',
   });
   const [uploadingVideoFile, setUploadingVideoFile] = useState(false);
+  const [videoUploadError, setVideoUploadError] = useState('');
   const [savingCinemaVideo, setSavingCinemaVideo] = useState(false);
 
   // Search & Filter in admin
@@ -261,6 +262,20 @@ export default function AdminDashboardPage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    setVideoUploadError('');
+    const isRemoteHost =
+      typeof window !== 'undefined' &&
+      !['localhost', '127.0.0.1'].includes(window.location.hostname);
+
+    // Vercel serverless functions have a hard 4.5 MB payload limit and read-only disk
+    if (isRemoteHost && file.size > 4 * 1024 * 1024) {
+      setVideoUploadError(
+        `File is ${(file.size / (1024 * 1024)).toFixed(1)} MB. Live Vercel hosting blocks uploads over 4.5 MB and does not save files permanently to disk. Either upload from localhost:3000/admin (so it can be converted to MP4 & pushed to GitHub), or paste a hosted .mp4 URL in Option B.`
+      );
+      e.target.value = '';
+      return;
+    }
+
     setUploadingVideoFile(true);
     const formData = new FormData();
     formData.append('files', file);
@@ -270,12 +285,29 @@ export default function AdminDashboardPage() {
         method: 'POST',
         body: formData,
       });
+      if (!res.ok) {
+        let msg = `Upload failed (HTTP ${res.status}).`;
+        try {
+          const errData = await res.json();
+          if (errData?.error) msg = errData.error;
+        } catch {
+          if (res.status === 413) {
+            msg = 'File exceeds Vercel 4.5 MB upload limit. Please use localhost or paste a hosted .mp4 URL in Option B.';
+          }
+        }
+        setVideoUploadError(msg);
+        return;
+      }
       const data = await res.json();
       if (data.urls?.[0]) {
         setNewVideo((prev) => ({ ...prev, videoInput: data.urls[0] }));
+      } else {
+        setVideoUploadError('Upload completed without a returned file URL.');
       }
-    } catch (err) {
-      alert('Failed to upload video file');
+    } catch (err: any) {
+      setVideoUploadError(
+        err?.message || 'Failed to upload video file. For large videos, paste a hosted .mp4 URL in Option B.'
+      );
     } finally {
       setUploadingVideoFile(false);
     }
@@ -767,6 +799,11 @@ export default function AdminDashboardPage() {
                   />
                   {uploadingVideoFile && (
                     <p className="text-[11px] text-[#EAD07C]">Uploading video file...</p>
+                  )}
+                  {videoUploadError && (
+                    <p className="text-[11px] text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg p-2 leading-relaxed">
+                      {videoUploadError}
+                    </p>
                   )}
                 </div>
 
