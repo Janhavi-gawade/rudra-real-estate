@@ -26,7 +26,7 @@ export default function HomePage() {
       {/* 2. Curated & Live Admin Under-Construction Developments */}
       <UnderConstructionPortfolio />
 
-      {/* 3. About Rudra Real Estate, Founder Nagesh Ghadge, Developer Awards & MahaRERA Credentials */}
+      {/* 3. About Rudra Property, Founder Nagesh Ghadge, Developer Awards & MahaRERA Credentials */}
       <AboutBrokerSection />
 
       {/* 4. 3D Architectural Cinema & Virtual Walkthroughs */}

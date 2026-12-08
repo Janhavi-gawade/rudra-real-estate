@@ -184,7 +184,7 @@ export default function ProjectExplorerModal({
               </div>
 
               <span className="text-[10px] font-mono text-amber-300 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20">
-                0% BROKERAGE ALLOTMENT
+                FREE BROKERAGE ALLOTMENT
               </span>
             </div>
 
@@ -348,7 +348,7 @@ export default function ProjectExplorerModal({
               </button>
 
               <a
-                href={`https://wa.me/${contact.whatsappNumber}?text=Hello%20Rudra%20Real%20Estate,%20I%20would%20like%20photos,%20floor%20plans%20and%20the%20price%20sheet%20for%20${encodeURIComponent(currentProject.name)}.`}
+                href={`https://wa.me/${contact.whatsappNumber}?text=Hello%20Rudra%20Property,%20I%20would%20like%20photos,%20floor%20plans%20and%20the%20price%20sheet%20for%20${encodeURIComponent(currentProject.name)}.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-3.5 px-5 rounded-full bg-emerald-600/90 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center space-x-2 transition-all shadow-lg"

@@ -223,16 +223,16 @@ export interface ProjectConfig {
 
 export const projectConfig: ProjectConfig = {
   identity: {
-    projectName: "Rudra Real Estate",
+    projectName: "Rudra Property",
     tagline: "Your Dream, Our Priority • Pune's Premier Real Estate Consultancy",
-    developerName: "Rudra Real Estate",
+    developerName: "Rudra Property",
     brokerLicense: "MahaRERA Reg. Broker: A52100010561",
     reraNumber: "MahaRERA Registered Brokerage • A52100010561",
     projectStatus: "Under-Construction Luxury Portfolio",
     statusBadge: "10+ YEARS EXPERIENCE • MAHARERA REG. A52100010561",
     logo: {
       src: "/branding/rudra-logo.jpg",
-      alt: "Rudra Real Estate - Luxury Property Advisory",
+      alt: "Rudra Property - Luxury Property Advisory",
       placement: "left",
       showEmblem: true,
     },
@@ -242,7 +242,7 @@ export const projectConfig: ProjectConfig = {
     eyebrow: "PUNE'S TRUSTED REAL ESTATE CONSULTANCY • YOUR DREAM, OUR PRIORITY",
     headline: "CURATED UNDER-CONSTRUCTION LUXURY RESIDENCES",
     subheadline:
-      "Over 10 years of trusted advisory across Pune East & West. Exclusive access to pre-launch residential and commercial developments with certified MahaRERA verification (A52100010561) and zero client brokerage.",
+      "Over 10 years of trusted advisory across Pune East. Exclusive access to curated under-construction and pre-launch developments with certified MahaRERA verification (A52100010561) and Free Brokerage for clients.",
     primaryCtaText: "EXPLORE UNDER-CONSTRUCTION PROJECTS",
     secondaryCtaText: "BOOK VIP HARDHAT TOUR",
     youtubeId: "peTnFrq3oEA",
@@ -258,7 +258,7 @@ export const projectConfig: ProjectConfig = {
     },
     {
       label: "Client Brokerage",
-      value: "0% Fee",
+      value: "Free Brokerage",
       subtext: "Direct Developer Allotments",
     },
     {
@@ -268,7 +268,7 @@ export const projectConfig: ProjectConfig = {
     },
     {
       label: "Pre-Launch Gain",
-      value: "15% – 25%",
+      value: "15% – 45%",
       subtext: "Expected Value Appreciation",
     },
   ],
@@ -277,7 +277,7 @@ export const projectConfig: ProjectConfig = {
     title: "PUNE'S TRUSTED REAL ESTATE BROKERAGE",
     subtitle: "Specializing in High-Appreciation Under-Construction Luxury Developments",
     description:
-      "Rudra Real Estate is a professional real estate consultancy based in Pune, Maharashtra, with over 10 years of experience. We specialize in residential and commercial properties across Pune East and Pune West — providing honest guidance, transparent communication, and personalized assistance across Buy, Rent, and Sale.",
+      "Rudra Property is a professional real estate consultancy based in Pune, Maharashtra, with over 10 years of experience. We specialize in residential and commercial properties across Pune East — providing honest guidance, transparent communication, and personalized assistance across Buy, Rent, and Sale.",
     specifications: [
       {
         label: "Our Commitment",
@@ -301,7 +301,7 @@ export const projectConfig: ProjectConfig = {
       },
       {
         label: "Brokerage On New Projects",
-        value: "0% Fee on Developer Allotments",
+        value: "Free Brokerage on Developer Allotments",
       },
     ],
   },
@@ -337,7 +337,7 @@ export const projectConfig: ProjectConfig = {
         highlights: [
           "14th floor active casting under progress",
           "11.8-ft floor-to-ceiling clear slab height",
-          "Zero client brokerage on all pre-launch units",
+          "Free Brokerage on all pre-launch units",
         ],
       },
       {
@@ -392,8 +392,8 @@ export const projectConfig: ProjectConfig = {
         ],
         highlights: [
           "Deep raft basalt foundation certified",
-          "15% to 25% expected pre-handover appreciation",
-          "Zero brokerage on all early allotments",
+          "15% to 45% expected pre-handover appreciation",
+          "Free Brokerage on all early allotments",
         ],
       },
       {
@@ -449,7 +449,7 @@ export const projectConfig: ProjectConfig = {
         highlights: [
           "Superstructure casting active on 6th level",
           "Baner High Street lifestyle access",
-          "Direct developer pricing with zero brokerage",
+          "Direct developer pricing with Free Brokerage",
         ],
       },
       {
@@ -486,12 +486,12 @@ export const projectConfig: ProjectConfig = {
   underConstructionAdvantages: {
     badge: "WHY BUY UNDER-CONSTRUCTION",
     title: "THE STRATEGIC INVESTOR ADVANTAGE",
-    subtitle: "Why savvy luxury buyers choose under-construction developments through Rudra Real Estate.",
+    subtitle: "Why savvy luxury buyers choose under-construction developments through Rudra Property.",
     items: [
       {
         title: "Pre-Launch Price Arbitrage",
         description:
-          "Lock in early-stage developer prices and capture 15% to 25% capital appreciation before final building handover.",
+          "Lock in early-stage developer prices and capture 15% to 45% capital appreciation before final building handover.",
         iconName: "TrendingUp",
       },
       {
@@ -507,9 +507,9 @@ export const projectConfig: ProjectConfig = {
         iconName: "FileCheck",
       },
       {
-        title: "Zero Brokerage Guarantee",
+        title: "Free Brokerage Guarantee",
         description:
-          "As authorized channel advisory partners for leading developers, Rudra Real Estate charges absolutely zero brokerage fees to buyers.",
+          "As authorized channel advisory partners for leading developers, Rudra Property offers Free Brokerage to buyers on new developer allotments.",
         iconName: "Sparkles",
       },
     ],
@@ -534,16 +534,16 @@ export const projectConfig: ProjectConfig = {
       },
       {
         number: "03",
-        title: "Zero-Brokerage Direct Allotment",
+        title: "Free Brokerage Direct Allotment",
         description:
-          "We secure institutional developer pricing, assist with legal documentation, and handle loan approvals with zero brokerage cost.",
+          "We secure institutional developer pricing, assist with legal documentation, and handle loan approvals with Free Brokerage.",
       },
     ],
   },
 
   animationVideos: {
     title: "3D WALKTHROUGHS & VIRTUAL CINEMA",
-    subtitle: "Explore high-definition architectural walkthroughs and flat tours presented by Rudra Real Estate.",
+    subtitle: "Explore high-definition architectural walkthroughs and flat tours presented by Rudra Property.",
     videos: [
       {
         id: "video-sample-flat-1",
@@ -622,9 +622,9 @@ export const projectConfig: ProjectConfig = {
 
   location: {
     title: "PRIME INVESTMENT CORRIDORS",
-    subtitle: "High-growth zones where Rudra Real Estate curates verified under-construction developments",
+    subtitle: "High-growth zones where Rudra Property curates verified under-construction developments",
     address:
-      "Rudra Real Estate Advisory, Office No. 47, Prestige Chamber, Keshav Nagar–Mundhwa, Pune 411036",
+      "Rudra Property Advisory, Office No. 47, Prestige Chamber, Keshav Nagar–Mundhwa, Pune 411036",
     mapQuery: "Prestige Chamber, Keshav Nagar, Mundhwa, Pune 411036",
     landmarks: [
       {
@@ -667,7 +667,7 @@ export const projectConfig: ProjectConfig = {
     email: "rudrapropertypune@gmail.com",
     siteOfficeHours: "Daily 10:00 AM – 7:30 PM",
     siteOfficeAddress:
-      "Rudra Real Estate Advisory, Office No. 47, Prestige Chamber, Keshav Nagar–Mundhwa, Pune 411036",
+      "Rudra Property Advisory, Office No. 47, Prestige Chamber, Keshav Nagar–Mundhwa, Pune 411036",
   },
 
   constructionProgress: {
@@ -730,10 +730,10 @@ export const projectConfig: ProjectConfig = {
   },
 
   aboutBroker: {
-    badge: "ABOUT RUDRA REAL ESTATE & FOUNDER",
-    brandName: "Rudra Real Estate",
+    badge: "ABOUT RUDRA PROPERTY & FOUNDER",
+    brandName: "Rudra Property",
     commitment: "Your Dream, Our Priority",
-    tagline: "Rudra Real Estate – Your Dream, Our Priority",
+    tagline: "Rudra Property – Your Dream, Our Priority",
     experienceYears: "10+ Years",
     services: ["Buy", "Rent", "Sale"],
     locationsCovered: [
@@ -743,31 +743,31 @@ export const projectConfig: ProjectConfig = {
       "Hadapsar",
       "Koregaon Park",
       "Kalyani Nagar",
-      "Pune East & West",
+      "Pune East",
     ],
     aboutParagraphs: [
-      "Rudra Real Estate is a professional real estate consultancy based in Pune, Maharashtra, with over 10 years of experience in the real estate industry.",
-      "We specialize in residential and commercial properties across Pune East and Pune West, helping individuals, families, and investors find the right property according to their requirements, preferences, and budget.",
+      "Rudra Property is a professional real estate consultancy based in Pune, Maharashtra, with over 10 years of experience in the real estate industry.",
+      "We specialize in residential and commercial properties across Pune East, helping individuals, families, and investors find the right property according to their requirements, preferences, and budget.",
       "Our services include buying, selling, renting, and resale of residential and commercial properties. We also assist clients with new residential projects, property consultations, price negotiations, project information, and site visits.",
-      "At Rudra Real Estate, we believe that finding the right property is more than just a transaction – it is an important decision in every client’s life. Our focus is on providing honest guidance, transparent communication, personalized assistance, and a smooth property experience.",
+      "At Rudra Property, we believe that finding the right property is more than just a transaction – it is an important decision in every client’s life. Our focus is on providing honest guidance, transparent communication, personalized assistance, and a smooth property experience.",
     ],
     founder: {
       name: "Nagesh Hanumant Ghadge",
-      title: "Founder & Real Estate Consultant | Rudra Real Estate",
+      title: "Founder & Real Estate Consultant | Rudra Property",
       photoUrl: "/branding/founder-nagesh-ghadge.jpg",
       experienceLabel: "10+ Years in Pune Real Estate",
       bioParagraphs: [
         "Nagesh Ghadge is a real estate professional with over 10 years of experience in the Pune property market. With a strong understanding of Pune’s residential and commercial real estate sectors, he focuses on helping clients make informed property decisions.",
         "His professional approach includes understanding clients’ requirements, identifying suitable properties, coordinating with developers, assisting with price negotiations, arranging site visits, and guiding buyers and sellers throughout the property transaction process.",
-        "Through Rudra Real Estate, his vision is to build long-term relationships based on trust, transparency, professional service, and customer satisfaction. He believes that every client deserves the right guidance and the right property at the right value.",
+        "Through Rudra Property, his vision is to build long-term relationships based on trust, transparency, professional service, and customer satisfaction. He believes that every client deserves the right guidance and the right property at the right value.",
       ],
     },
     vision: {
       headline: "Building Pune's Most Trusted Real Estate Consultancy",
       quote:
-        "“Yes, I have heard of Rudra Real Estate. They are a good company and provide excellent real estate consultancy services.”",
+        "“Yes, I have heard of Rudra Property. They are a good company and provide excellent real estate consultancy services.”",
       paragraphs: [
-        "Our vision is to establish Rudra Real Estate as one of the most trusted and recognized real estate consultancy brands in Pune, with a strong presence in Keshav Nagar and across the city.",
+        "Our vision is to establish Rudra Property as one of the most trusted and recognized real estate consultancy brands in Pune, with a strong presence in Keshav Nagar and across the city.",
         "We want our brand to be recognized not just by its name, but by the trust, credibility, professional service, and positive experiences we create for every client.",
         "Our long-term vision is to build a respected brand that clients confidently recommend to their friends, families, and business associates.",
       ],
@@ -818,7 +818,7 @@ export const projectConfig: ProjectConfig = {
     ],
     achievements: {
       summary:
-        "Over the years, our commitment to professional service and client satisfaction has been appreciated by reputed Pune real estate developers and valued homeowners. At Rudra Real Estate, we believe that our greatest achievement is the trust people place in us.",
+        "Over the years, our commitment to professional service and client satisfaction has been appreciated by reputed Pune real estate developers and valued homeowners. At Rudra Property, we believe that our greatest achievement is the trust people place in us.",
       developers: [
         "Godrej Properties",
         "Kohinoor Group",
@@ -861,7 +861,7 @@ export const projectConfig: ProjectConfig = {
           category: "Trophy",
           imageUrl: "/awards/venkatesh-trophy-q1-2022.jpg",
           caption:
-            "Awarded to Rudra Real Estate for extraordinary service and dedication to Venkatesh Buildcon.",
+            "Awarded to Rudra Property for extraordinary service and dedication to Venkatesh Buildcon.",
         },
         {
           id: "office-wall-awards",

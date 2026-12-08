@@ -10,7 +10,7 @@ export default function FaqSection() {
   const faqs = [
     {
       q: 'Does Rudra Property charge any brokerage when purchasing a new flat or under-construction project?',
-      a: 'Zero! When you buy a primary home from our developer tie-ups, our advisory and site assistance are 100% free with zero brokerage. We negotiate direct builder pre-launch discounts on your behalf.',
+      a: 'Zero! When you buy a primary home from our developer tie-ups, our advisory and site assistance come with 100% Free Brokerage. We negotiate direct builder pre-launch discounts on your behalf.',
     },
     {
       q: 'What are the current stamp duty and registration expenses for buying property in Pune (2026)?',

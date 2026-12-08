@@ -17,9 +17,9 @@ export default function WhyChooseUs() {
     },
     {
       icon: Award,
-      title: 'Zero Brokerage on New Projects',
+      title: 'Free Brokerage on New Projects',
       description:
-        'Enjoy direct builder inventory access, pre-launch pricing, and zero brokerage on our authorized developer partner developments.',
+        'Enjoy direct builder inventory access, pre-launch pricing, and Free Brokerage on our authorized developer partner developments.',
     },
     {
       icon: Users,

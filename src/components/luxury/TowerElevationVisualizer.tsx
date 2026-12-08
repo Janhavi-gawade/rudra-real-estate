@@ -315,7 +315,7 @@ export default function TowerElevationVisualizer({ onOpenEnquiry }: TowerElevati
                 <ShieldCheck className="w-4 h-4 text-[#C59B27] mr-1.5" />
                 <span>MahaRERA: A52100010561</span>
               </span>
-              <span className="text-[#EAD07C] font-semibold">0% Fee</span>
+              <span className="text-[#EAD07C] font-semibold">Free Brokerage</span>
             </div>
           </div>
 

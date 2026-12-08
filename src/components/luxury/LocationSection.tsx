@@ -79,7 +79,7 @@ export default function LocationSection({ onOpenEnquiry }: LocationSectionProps)
             <div className="lg:col-span-8 space-y-2.5">
               <div className="inline-flex items-center space-x-2 text-xs tracking-[0.22em] uppercase text-[#EAD07C] font-semibold">
                 <HardHat className="w-4 h-4 text-[#C59B27]" />
-                <span>RUDRA REAL ESTATE ADVISORY DESK</span>
+                <span>RUDRA PROPERTY ADVISORY DESK</span>
               </div>
               <h3 className="text-xl sm:text-2xl md:text-3xl font-serif text-white font-normal leading-snug">
                 {location.address}

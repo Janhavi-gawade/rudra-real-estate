@@ -84,7 +84,7 @@ function mapDbPropertyToProject(prop: any) {
     galleryImages,
     highlights: [
       'Verified Direct Developer Allotment',
-      '0% Brokerage on Pre-Launch Bookings',
+      'Free Brokerage on Pre-Launch Bookings',
       'MahaRERA Audited Title & Milestone Tracking',
     ],
     isFlagship: Boolean(prop.isFeatured),
@@ -199,7 +199,7 @@ export default function UnderConstructionPortfolio({ onOpenEnquiry }: UnderConst
           </h2>
 
           <p className="text-base sm:text-lg text-slate-200 font-normal leading-relaxed mb-6 sm:mb-8">
-            Click on any development to inspect multiple high-res photos, 3D video walkthroughs, and live structural telemetry one at a time.
+            Click on any development to inspect multiple high-res photos, video walkthroughs, and verified project details one at a time.
           </p>
 
           {/* Corridor Filter Pills */}
@@ -254,7 +254,7 @@ export default function UnderConstructionPortfolio({ onOpenEnquiry }: UnderConst
                 </div>
 
                 <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#C59B27]/55 text-[#EAD07C] text-[11px] font-bold uppercase tracking-wider">
-                  0% BROKERAGE
+                  FREE BROKERAGE
                 </div>
 
                 {/* Center Hover Pill to Prompt Viewing Photos & Video */}
@@ -327,7 +327,7 @@ export default function UnderConstructionPortfolio({ onOpenEnquiry }: UnderConst
 
                   <div className="flex items-center space-x-2 shrink-0">
                     <a
-                      href={`https://wa.me/${contact.whatsappNumber}?text=Hello%20Rudra%20Real%20Estate,%20I%20would%20like%20the%20price%20sheet%20and%20details%20for%20${encodeURIComponent(
+                      href={`https://wa.me/${contact.whatsappNumber}?text=Hello%20Rudra%20Property,%20I%20would%20like%20the%20price%20sheet%20and%20details%20for%20${encodeURIComponent(
                         proj.name
                       )}.`}
                       target="_blank"

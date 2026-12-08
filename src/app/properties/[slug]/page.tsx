@@ -33,10 +33,10 @@ export async function generateMetadata({ params }: PropertyPageProps) {
       include: { images: true },
     });
 
-    if (!property) return { title: 'Property Not Found | Rudra Real Estate' };
+    if (!property) return { title: 'Property Not Found | Rudra Property' };
 
     return {
-      title: `${property.title} | Rudra Real Estate Pune`,
+      title: `${property.title} | Rudra Property Pune`,
       description: `${property.bhk} BHK ${property.propertyType} in ${property.locality}, Pune. Price: ${property.priceDisplay || 'Contact for price'}. Verified RERA listing.`,
       openGraph: {
         title: property.title,
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: PropertyPageProps) {
       },
     };
   } catch {
-    return { title: 'Property Details | Rudra Real Estate' };
+    return { title: 'Property Details | Rudra Property' };
   }
 }
 

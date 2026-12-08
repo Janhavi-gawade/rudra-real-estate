@@ -73,26 +73,26 @@ export default function HeroCinematic({ onOpenEnquiry }: HeroCinematicProps) {
       </div>
 
       {/* 2. Focused Cyber-Luxury Hero Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 text-center flex flex-col items-center justify-center pt-24 sm:pt-28 pb-12">
-        {/* Live Telemetry Pill */}
-        <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[#00F2FE]/45 text-[#4FACFE] text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase mb-5 sm:mb-6 shadow-2xl animate-cinematic-reveal hero-stagger-1">
-          <span className="w-2 h-2 rounded-full bg-[#00F2FE] animate-ping" />
-          <span>LIVE TELEMETRY: ACTIVE 14TH SLAB CASTING • 100% MAHARERA AUDITED</span>
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 text-center flex flex-col items-center justify-center pt-24 sm:pt-28 pb-12">
+        {/* Verified Advisory Credential Pill */}
+        <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[#C59B27]/45 text-[#EAD07C] text-xs sm:text-sm font-mono font-semibold tracking-wider uppercase mb-5 sm:mb-6 shadow-2xl animate-cinematic-reveal hero-stagger-1">
+          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+          <span>{identity.statusBadge} • FREE BROKERAGE</span>
         </div>
 
         {/* Brand Monogram */}
         <p className="text-sm sm:text-base uppercase tracking-[0.35em] text-[#EAD07C] font-semibold mb-3 animate-cinematic-reveal hero-stagger-2">
-          {identity.projectName} • LUXURY PROPERTY BROKERAGE
+          {identity.projectName} • TRUSTED PROPERTY ADVISORY
         </p>
 
         {/* High-Impact Editorial Headline */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal font-serif text-white tracking-tight leading-[1.08] mb-5 sm:mb-6 max-w-5xl animate-cinematic-reveal hero-stagger-3">
+        <h1 className="text-[clamp(2rem,5.4vw,5.25rem)] md:whitespace-nowrap font-normal font-serif text-white tracking-tight leading-[1.1] mb-5 sm:mb-6 animate-cinematic-reveal hero-stagger-3">
           Your Dream, Our Priority.
         </h1>
 
         {/* Subheadline */}
         <p className="text-base sm:text-lg md:text-xl text-slate-200 font-normal max-w-3xl mx-auto leading-relaxed mb-7 sm:mb-9 tracking-wide animate-cinematic-reveal hero-stagger-4">
-          Curated under-construction luxury residences, riverfront sky mansions, and high-growth pre-launch developments across Pune with zero client brokerage.
+          Trusted real estate advisory across Pune East specializing in curated under-construction and pre-launch developments — with Free Brokerage for buyers.
         </p>
 
         {/* Quick Interactive Mode Switcher Pills */}
@@ -147,16 +147,16 @@ export default function HeroCinematic({ onOpenEnquiry }: HeroCinematicProps) {
         </div>
 
         {/* 4 Proof Metrics */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6 pt-6 border-t border-white/15 w-full max-w-5xl">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5 pt-6 border-t border-white/15 w-full max-w-6xl">
           {brokerStats.map((stat, idx) => (
             <div
               key={idx}
-              className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm text-center"
+              className="p-3.5 sm:p-5 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm text-center overflow-hidden min-w-0 flex flex-col justify-center"
             >
-              <span className="text-xs sm:text-sm uppercase tracking-wider text-slate-200 block mb-1 font-mono font-medium">
+              <span className="text-[11px] sm:text-xs uppercase tracking-wider text-slate-200 block mb-1 font-mono font-medium">
                 {stat.label}
               </span>
-              <span className="text-xl sm:text-2xl md:text-3xl font-serif font-semibold text-[#EAD07C] block mb-1">
+              <span className="text-lg sm:text-xl lg:text-2xl leading-tight font-serif font-semibold text-[#EAD07C] block mb-1 break-words">
                 {stat.value}
               </span>
               <span className="text-xs sm:text-sm text-slate-300 font-normal block">

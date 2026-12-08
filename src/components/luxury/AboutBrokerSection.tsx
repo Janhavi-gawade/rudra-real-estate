@@ -26,7 +26,7 @@ const shortCoreValues = [
   { number: '02', title: 'Customer First', desc: 'Property solutions tailored around your needs & budget.' },
   { number: '03', title: 'Professional Excellence', desc: 'High advisory standards from shortlisting to possession.' },
   { number: '04', title: 'Integrity & Ethics', desc: 'Fair, responsible, and MahaRERA-compliant practices.' },
-  { number: '05', title: 'Market Expertise', desc: 'Deep insight into Pune East & West growth corridors.' },
+  { number: '05', title: 'Market Expertise', desc: 'Deep insight into Pune East growth corridors.' },
   { number: '06', title: 'Long-Term Relationships', desc: 'Lasting trust beyond a single transaction.' },
   { number: '07', title: 'Commitment to Growth', desc: 'Continuous improvement and modern service.' },
 ];
@@ -58,7 +58,7 @@ export default function AboutBrokerSection() {
         >
           <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-[#C59B27]/15 border border-[#C59B27]/40 text-[#EAD07C] text-xs sm:text-sm font-semibold tracking-widest uppercase mb-4">
             <Award className="w-4 h-4 text-[#C59B27]" />
-            <span>ABOUT RUDRA REAL ESTATE</span>
+            <span>ABOUT RUDRA PROPERTY</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl md:text-6xl font-normal font-serif text-white tracking-tight mb-3 sm:mb-4">
@@ -202,7 +202,7 @@ export default function AboutBrokerSection() {
                         WHO WE ARE
                       </span>
                       <p className="text-sm sm:text-base text-slate-200 font-light leading-relaxed">
-                        With over <strong className="text-white font-medium">10 years of experience</strong>, Rudra Real Estate is a trusted Pune consultancy specializing in residential and commercial <strong className="text-white font-medium">Buy, Rent, Sale &amp; New Under-Construction Projects</strong> across Pune East and Pune West.
+                        With over <strong className="text-white font-medium">10 years of experience</strong>, Rudra Property is a trusted Pune consultancy specializing in residential and commercial <strong className="text-white font-medium">Buy, Rent, Sale &amp; New Under-Construction Projects</strong> across Pune East.
                       </p>
                     </div>
 
@@ -223,11 +223,11 @@ export default function AboutBrokerSection() {
                       </div>
                       <div className="p-4 rounded-2xl bg-[#040B18] border border-white/10">
                         <span className="text-xs text-slate-400 block mb-1">Core Focus</span>
-                        <span className="text-base sm:text-lg font-serif text-white">Pune East &amp; West</span>
+                        <span className="text-base sm:text-lg font-serif text-white">Pune East</span>
                       </div>
                       <div className="p-4 rounded-2xl bg-[#040B18] border border-white/10">
                         <span className="text-xs text-slate-400 block mb-1">New Projects Fee</span>
-                        <span className="text-base sm:text-lg font-serif text-emerald-400">0% Brokerage</span>
+                        <span className="text-base sm:text-lg font-serif text-emerald-400">Free Brokerage</span>
                       </div>
                     </div>
                   </div>

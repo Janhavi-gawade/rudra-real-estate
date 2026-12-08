@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X, Sparkles, Phone } from 'lucide-react';
 import { projectConfig } from '@/config/projectConfig';
-import AmbientSoundscape from './AmbientSoundscape';
 
 interface LuxuryHeaderProps {
   onOpenEnquiry?: () => void;
@@ -71,7 +70,7 @@ export default function LuxuryHeader({ onOpenEnquiry }: LuxuryHeaderProps) {
               </span>
               <span className="text-[10px] sm:text-xs uppercase tracking-[0.14em] text-amber-300 font-semibold flex items-center space-x-1 whitespace-nowrap">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0" />
-                <span>Luxury Real Estate</span>
+                <span>Real Estate Advisory</span>
               </span>
             </div>
           </Link>
@@ -91,8 +90,6 @@ export default function LuxuryHeader({ onOpenEnquiry }: LuxuryHeaderProps) {
 
           {/* Action CTAs */}
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            <AmbientSoundscape />
-
             <a
               href={`tel:+91${contact.phone}`}
               className="hidden 2xl:flex items-center space-x-1.5 text-sm text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0"

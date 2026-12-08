@@ -16,9 +16,9 @@ export default function LuxuryFooter() {
   return (
     <footer id="broker-contact" className="relative bg-[#02060F] text-slate-400 border-t border-white/10 pt-14 sm:pt-16 pb-24 sm:pb-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-white/10">
           {/* Brand Column */}
-          <div className="lg:col-span-5 space-y-3">
+          <div className="lg:col-span-7 space-y-3">
             <div className="flex items-center space-x-3">
               <div className="relative w-9 h-9 rounded-lg overflow-hidden border border-[#C59B27]/40 bg-white p-0.5 shrink-0">
                 <Image
@@ -39,8 +39,8 @@ export default function LuxuryFooter() {
               </div>
             </div>
 
-            <p className="text-sm text-slate-300 font-normal leading-relaxed max-w-sm">
-              Independent luxury real estate brokerage and advisory firm. We guide home buyers and investors into Pune's highest-appreciation under-construction residential landmarks with certified MahaRERA transparency and zero client brokerage.
+            <p className="text-sm text-slate-300 font-normal leading-relaxed max-w-md">
+              Independent real estate brokerage and advisory firm. We guide home buyers and investors into Pune&apos;s highest-appreciation under-construction residential landmarks with certified MahaRERA transparency and Free Brokerage for buyers.
             </p>
 
             <div className="flex items-center space-x-2 text-sm text-[#EAD07C]">
@@ -49,37 +49,8 @@ export default function LuxuryFooter() {
             </div>
           </div>
 
-          {/* Quick Anchor Links */}
-          <div className="lg:col-span-3 space-y-2.5">
-            <h4 className="text-xs uppercase tracking-widest text-white font-semibold mb-3">
-              Brokerage Portfolio
-            </h4>
-            <ul className="space-y-2 text-sm text-slate-300">
-              <li>
-                <a href="#under-construction-portfolio" className="hover:text-[#EAD07C] transition-colors">
-                  Under-Construction Projects
-                </a>
-              </li>
-              <li>
-                <a href="#about-broker" className="hover:text-[#EAD07C] transition-colors">
-                  About Founder &amp; Awards
-                </a>
-              </li>
-              <li>
-                <a href="#cinematic-videos" className="hover:text-[#EAD07C] transition-colors">
-                  3D Virtual Cinema
-                </a>
-              </li>
-              <li>
-                <a href="#project-location" className="hover:text-[#EAD07C] transition-colors">
-                  Prime Investment Corridors
-                </a>
-              </li>
-            </ul>
-          </div>
-
           {/* Advisory Office & Contact */}
-          <div className="lg:col-span-4 space-y-3">
+          <div className="lg:col-span-5 space-y-3">
             <h4 className="text-xs uppercase tracking-widest text-white font-semibold mb-3">
               Rudra Advisory Office
             </h4>
@@ -106,7 +77,7 @@ export default function LuxuryFooter() {
 
               <div className="pt-2">
                 <a
-                  href={`https://wa.me/${contact.whatsappNumber}?text=Hello%20Rudra%20Real%20Estate,%20I%20would%20like%20to%20consult%20regarding%20under-construction%20luxury%20projects.`}
+                  href={`https://wa.me/${contact.whatsappNumber}?text=Hello%20Rudra%20Property,%20I%20would%20like%20to%20consult%20regarding%20under-construction%20projects.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-emerald-600/90 hover:bg-emerald-600 text-white font-medium text-xs tracking-wider uppercase transition-colors"
@@ -122,7 +93,7 @@ export default function LuxuryFooter() {
         {/* Footer Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-3">
           <p>
-            © {new Date().getFullYear()} {identity.projectName}. Authorized Real Estate Brokerage. Zero Brokerage on Pre-Launch Bookings.
+            © {new Date().getFullYear()} {identity.projectName}. Authorized Real Estate Brokerage. Free Brokerage on Pre-Launch Bookings.
           </p>
 
           <div className="flex items-center space-x-5">
