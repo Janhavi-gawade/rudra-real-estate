@@ -27,6 +27,11 @@ import {
 } from 'lucide-react';
 import { PropertyItem, EnquiryItem } from '@/types';
 import { formatPrice, formatArea, buildWhatsAppUrl, buildCallUrl, formatDate } from '@/lib/utils';
+import {
+  getCloudinaryConfig,
+  isCloudinaryConfigured,
+  uploadToCloudinary,
+} from '@/lib/cloudinary';
 
 interface AdminCinemaVideo {
   id: string;
@@ -52,8 +57,16 @@ export default function AdminDashboardPage() {
     duration: '2:00',
   });
   const [uploadingVideoFile, setUploadingVideoFile] = useState(false);
+  const [videoUploadProgress, setVideoUploadProgress] = useState(0);
   const [videoUploadError, setVideoUploadError] = useState('');
   const [savingCinemaVideo, setSavingCinemaVideo] = useState(false);
+
+  // Cloudinary config state (works from Vercel Env Vars OR saved once in browser)
+  const [cloudReady, setCloudReady] = useState(false);
+  const [cloudNameInput, setCloudNameInput] = useState('');
+  const [cloudPresetInput, setCloudPresetInput] = useState('');
+  const [showCloudSetup, setShowCloudSetup] = useState(false);
+  const [imageUploadError, setImageUploadError] = useState('');
 
   // Search & Filter in admin
   const [propertySearch, setPropertySearch] = useState('');
@@ -140,39 +153,79 @@ export default function AdminDashboardPage() {
 
   useEffect(() => {
     loadData();
+    const cfg = getCloudinaryConfig();
+    setCloudNameInput(cfg.cloudName);
+    setCloudPresetInput(cfg.uploadPreset);
+    setCloudReady(isCloudinaryConfigured());
   }, []);
+
+  const handleSaveCloudSettings = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!cloudNameInput.trim() || !cloudPresetInput.trim()) return;
+    localStorage.setItem('rudra_cloudinary_cloud', cloudNameInput.trim());
+    localStorage.setItem('rudra_cloudinary_preset', cloudPresetInput.trim());
+    setCloudReady(true);
+    setShowCloudSetup(false);
+    setVideoUploadError('');
+    setImageUploadError('');
+  };
 
   const handleLogout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' });
     router.push('/admin/login');
   };
 
-  // Image upload handler
+  // Image upload handler (Cloudinary Direct Upload -> works on Vercel, falls back to local /api/upload on localhost)
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
 
+    setImageUploadError('');
     setUploadingImages(true);
-    const formData = new FormData();
-    for (let i = 0; i < files.length; i++) {
-      formData.append('files', files[i]);
-    }
 
     try {
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
-      const data = await res.json();
-      if (data.urls) {
-        const added = data.urls.map((u: string) => ({ url: u }));
+      if (isCloudinaryConfigured()) {
+        const uploadedUrls: { url: string; caption?: string }[] = [];
+        for (let i = 0; i < files.length; i++) {
+          const res = await uploadToCloudinary(files[i]);
+          uploadedUrls.push({ url: res.url });
+        }
         setNewProp((prev) => ({
           ...prev,
-          images: [...prev.images, ...added],
+          images: [...prev.images, ...uploadedUrls],
         }));
+      } else {
+        const isRemoteHost =
+          typeof window !== 'undefined' &&
+          !['localhost', '127.0.0.1'].includes(window.location.hostname);
+        if (isRemoteHost) {
+          setImageUploadError(
+            'Cloud storage (Cloudinary) is not configured yet. Open the "3D Cinema Videos" tab -> Cloud Storage Setup to enter your Cloudinary Cloud Name & Preset.'
+          );
+          return;
+        }
+
+        const formData = new FormData();
+        for (let i = 0; i < files.length; i++) {
+          formData.append('files', files[i]);
+        }
+
+        const res = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData,
+        });
+        if (!res.ok) throw new Error('Upload failed');
+        const data = await res.json();
+        if (data.urls) {
+          const added = data.urls.map((u: string) => ({ url: u }));
+          setNewProp((prev) => ({
+            ...prev,
+            images: [...prev.images, ...added],
+          }));
+        }
       }
-    } catch (err) {
-      alert('Failed to upload image');
+    } catch (err: any) {
+      setImageUploadError(err?.message || 'Failed to upload image');
     } finally {
       setUploadingImages(false);
     }
@@ -257,20 +310,40 @@ export default function AdminDashboardPage() {
     }
   };
 
-  // Upload local MP4/WebM video file for 3D Cinema
+  // Upload MP4/MOV/WebM video file for 3D Cinema
+  // Uses direct Browser-to-Cloudinary upload when configured (bypasses Vercel 4.5MB limit & converts .MOV -> .MP4 automatically!)
   const handleCinemaVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     setVideoUploadError('');
+    setVideoUploadProgress(0);
+
+    if (isCloudinaryConfigured()) {
+      setUploadingVideoFile(true);
+      try {
+        const result = await uploadToCloudinary(file, (pct) => {
+          setVideoUploadProgress(pct);
+        });
+        setNewVideo((prev) => ({ ...prev, videoInput: result.url }));
+      } catch (err: any) {
+        setVideoUploadError(
+          err?.message || 'Cloudinary upload failed. Please check your Cloud Name and Unsigned Upload Preset.'
+        );
+      } finally {
+        setUploadingVideoFile(false);
+      }
+      return;
+    }
+
     const isRemoteHost =
       typeof window !== 'undefined' &&
       !['localhost', '127.0.0.1'].includes(window.location.hostname);
 
-    // Vercel serverless functions have a hard 4.5 MB payload limit and read-only disk
-    if (isRemoteHost && file.size > 4 * 1024 * 1024) {
+    if (isRemoteHost) {
+      setShowCloudSetup(true);
       setVideoUploadError(
-        `File is ${(file.size / (1024 * 1024)).toFixed(1)} MB. Live Vercel hosting blocks uploads over 4.5 MB and does not save files permanently to disk. Either upload from localhost:3000/admin (so it can be converted to MP4 & pushed to GitHub), or paste a hosted .mp4 URL in Option B.`
+        `Connect your free Cloudinary account above (takes 1 min) to upload "${file.name}" (${(file.size / (1024 * 1024)).toFixed(1)} MB) directly from Vercel and convert .MOV to fast .mp4 automatically.`
       );
       e.target.value = '';
       return;
@@ -292,7 +365,7 @@ export default function AdminDashboardPage() {
           if (errData?.error) msg = errData.error;
         } catch {
           if (res.status === 413) {
-            msg = 'File exceeds Vercel 4.5 MB upload limit. Please use localhost or paste a hosted .mp4 URL in Option B.';
+            msg = 'File exceeds server upload limit. Connect Cloudinary above or paste a hosted .mp4 URL in Option B.';
           }
         }
         setVideoUploadError(msg);
@@ -306,7 +379,7 @@ export default function AdminDashboardPage() {
       }
     } catch (err: any) {
       setVideoUploadError(
-        err?.message || 'Failed to upload video file. For large videos, paste a hosted .mp4 URL in Option B.'
+        err?.message || 'Failed to upload video file. Connect Cloudinary above or paste a hosted .mp4 URL in Option B.'
       );
     } finally {
       setUploadingVideoFile(false);
@@ -741,14 +814,72 @@ export default function AdminDashboardPage() {
             {/* Add Custom Video Form */}
             <div className="lg:col-span-5 bg-[#08183A] rounded-2xl border border-[#0D224D] p-6 space-y-4">
               <div>
-                <h2 className="text-base font-bold font-serif text-white flex items-center space-x-2">
-                  <Film className="w-4 h-4 text-[#C59B27]" />
-                  <span>Add Your Own Cinema Video</span>
-                </h2>
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-base font-bold font-serif text-white flex items-center space-x-2">
+                    <Film className="w-4 h-4 text-[#C59B27]" />
+                    <span>Add Your Own Cinema Video</span>
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => setShowCloudSetup(!showCloudSetup)}
+                    className={`px-2.5 py-1 rounded-full text-[10px] font-semibold border cursor-pointer ${
+                      cloudReady
+                        ? 'bg-emerald-950/60 border-emerald-700 text-emerald-300'
+                        : 'bg-amber-950/60 border-amber-700 text-amber-300'
+                    }`}
+                  >
+                    {cloudReady ? 'Cloud Connected ✓' : 'Setup Cloud Upload'}
+                  </button>
+                </div>
                 <p className="text-xs text-slate-400 mt-1">
-                  Upload an MP4/MOV video file or enter a direct video path/URL (e.g. /videos/tour1.mp4). No YouTube required.
+                  Upload .mp4 or .mov directly (auto-converts to fast .mp4 via Cloudinary) or paste any direct video URL.
                 </p>
               </div>
+
+              {(showCloudSetup || !cloudReady) && (
+                <div className="p-3.5 rounded-xl bg-[#050E21] border border-amber-700/50 space-y-2.5 text-[11px]">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-[#EAD07C]">
+                      Cloudinary Direct Upload (For Vercel Admin)
+                    </span>
+                    {cloudReady && (
+                      <button
+                        type="button"
+                        onClick={() => setShowCloudSetup(false)}
+                        className="text-slate-400 hover:text-white"
+                      >
+                        Close
+                      </button>
+                    )}
+                  </div>
+                  <p className="text-slate-400 leading-relaxed">
+                    In Cloudinary Dashboard → Settings → Upload → Add unsigned Upload Preset, then enter below (or set <code className="text-slate-200">NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME</code> &amp; <code className="text-slate-200">NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET</code> in Vercel).
+                  </p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      placeholder="Cloud Name"
+                      value={cloudNameInput}
+                      onChange={(e) => setCloudNameInput(e.target.value)}
+                      className="px-2.5 py-1.5 bg-[#08183A] border border-slate-700 rounded-lg text-white outline-none"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Unsigned Preset Name"
+                      value={cloudPresetInput}
+                      onChange={(e) => setCloudPresetInput(e.target.value)}
+                      className="px-2.5 py-1.5 bg-[#08183A] border border-slate-700 rounded-lg text-white outline-none"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleSaveCloudSettings}
+                    className="px-3 py-1.5 rounded-lg bg-[#C59B27] text-[#050E21] font-bold text-[11px] cursor-pointer hover:brightness-110"
+                  >
+                    Save Cloud Upload Settings
+                  </button>
+                </div>
+              )}
 
               <form onSubmit={handleAddCinemaVideo} className="space-y-4 text-xs">
                 <div>
@@ -798,7 +929,22 @@ export default function AdminDashboardPage() {
                     className="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#C59B27] file:text-[#050E21] cursor-pointer"
                   />
                   {uploadingVideoFile && (
-                    <p className="text-[11px] text-[#EAD07C]">Uploading video file...</p>
+                    <div className="space-y-1.5">
+                      <div className="flex justify-between text-[11px] text-[#EAD07C]">
+                        <span>
+                          {cloudReady ? 'Uploading directly to Cloudinary...' : 'Uploading video file...'}
+                        </span>
+                        {cloudReady && <span>{videoUploadProgress}%</span>}
+                      </div>
+                      {cloudReady && (
+                        <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-[#C59B27] transition-all duration-200"
+                            style={{ width: `${videoUploadProgress}%` }}
+                          />
+                        </div>
+                      )}
+                    </div>
                   )}
                   {videoUploadError && (
                     <p className="text-[11px] text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg p-2 leading-relaxed">
@@ -1042,6 +1188,11 @@ export default function AdminDashboardPage() {
                 />
                 {uploadingImages && (
                   <p className="text-xs text-[#EAD07C]">Uploading and optimizing images...</p>
+                )}
+                {imageUploadError && (
+                  <p className="text-[11px] text-rose-300 bg-rose-950/60 border border-rose-800 rounded-lg p-2 leading-relaxed">
+                    {imageUploadError}
+                  </p>
                 )}
 
                 {/* Previews */}
