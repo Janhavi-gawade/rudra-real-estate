@@ -1385,6 +1385,11 @@ export default function AdminDashboardPage() {
                   onChange={(e) => setNewProp({ ...newProp, videoUrl: e.target.value })}
                   className="w-full px-3 py-2 bg-[#08183A] border border-slate-700 rounded-xl outline-none font-mono text-xs"
                 />
+                {newProp.videoUrl.startsWith('/uploads/') && (
+                  <p className="text-[11px] text-amber-300 bg-amber-950/50 border border-amber-800/70 rounded-lg p-2 leading-relaxed">
+                    Note: <code>/uploads/...</code> files only live on localhost. Connect Cloudinary in the <strong>3D Cinema Videos</strong> tab (or upload from the live Vercel admin URL) so videos play on all devices.
+                  </p>
+                )}
               </div>
 
               <div>

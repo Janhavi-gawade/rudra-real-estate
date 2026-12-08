@@ -41,6 +41,7 @@ export default function ProjectExplorerModal({
 
   const [activeMediaTab, setActiveMediaTab] = useState<'PHOTOS' | 'VIDEO'>('PHOTOS');
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const [failedVideoUrl, setFailedVideoUrl] = useState<string | null>(null);
 
   if (projectIndex === null || !projects[projectIndex]) {
     return null;
@@ -208,13 +209,31 @@ export default function ProjectExplorerModal({
                   </div>
                 </>
               ) : currentProject.videoUrl ? (
-                <video
-                  src={currentProject.videoUrl}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="w-full h-full object-contain"
-                />
+                failedVideoUrl === currentProject.videoUrl ? (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#040B18] space-y-3">
+                    <p className="text-sm text-slate-200 font-medium">
+                      This walkthrough video could not be loaded on your device.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setActiveMediaTab('PHOTOS')}
+                      className="px-4 py-2 rounded-full bg-[#C59B27] text-[#040B18] text-xs font-bold uppercase tracking-wider cursor-pointer"
+                    >
+                      View Property Photos ({gallery.length})
+                    </button>
+                  </div>
+                ) : (
+                  <video
+                    key={currentProject.videoUrl}
+                    src={currentProject.videoUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    preload="auto"
+                    onError={() => setFailedVideoUrl(currentProject.videoUrl)}
+                    className="w-full h-full object-contain"
+                  />
+                )
               ) : (
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${currentProject.youtubeId}?autoplay=1&mute=0&controls=1&rel=0&playsinline=1`}
