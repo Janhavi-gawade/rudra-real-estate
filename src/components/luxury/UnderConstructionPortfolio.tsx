@@ -231,7 +231,7 @@ export default function UnderConstructionPortfolio({ onOpenEnquiry }: UnderConst
                   ? 'border-[#C59B27]/60 shadow-2xl ring-1 ring-[#C59B27]/30'
                   : 'border-white/15 hover:border-[#C59B27]/50'
               } reveal-fade-up ${isVisible ? 'is-visible' : ''}`}
-              style={{ transitionDelay: `${idx * 60}ms` }}
+              style={{ transitionDelay: `${Math.min(idx, 4) * 50}ms` }}
             >
               {/* Image Frame with Quick Explore Overlay */}
               <div

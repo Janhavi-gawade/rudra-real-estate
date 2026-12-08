@@ -18,12 +18,32 @@ export function useScrollReveal(options?: {
     const el = ref.current;
     if (!el) return;
 
-    // Respect reduced-motion preference
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Respect reduced-motion preference or missing IntersectionObserver
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        typeof IntersectionObserver === 'undefined');
     if (prefersReducedMotion) {
       setIsVisible(true);
       return;
     }
+
+    const revealIfInViewport = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 120 && rect.bottom >= -120) {
+        setIsVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfInViewport()) {
+      return;
+    }
+
+    // Never require a tall stacked section (common on mobile) to fit 10% inside a small screen
+    const isTallElement = el.offsetHeight > window.innerHeight * 0.65;
+    const effectiveThreshold = isTallElement ? 0 : Math.min(options?.threshold ?? 0.02, 0.02);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -37,13 +57,25 @@ export function useScrollReveal(options?: {
         }
       },
       {
-        threshold: options?.threshold ?? 0.05,
-        rootMargin: options?.rootMargin ?? '50px 0px 0px 0px',
+        threshold: effectiveThreshold,
+        rootMargin: options?.rootMargin ?? '120px 0px 120px 0px',
       }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    const handleScroll = () => {
+      if (revealIfInViewport() && options?.once !== false) {
+        window.removeEventListener('scroll', handleScroll);
+        observer.unobserve(el);
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, [options?.threshold, options?.rootMargin, options?.once]);
 
   return { ref, isVisible };
