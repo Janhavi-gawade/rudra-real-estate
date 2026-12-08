@@ -161,9 +161,13 @@ export default function AdminDashboardPage() {
 
   const handleSaveCloudSettings = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!cloudNameInput.trim() || !cloudPresetInput.trim()) return;
-    localStorage.setItem('rudra_cloudinary_cloud', cloudNameInput.trim());
-    localStorage.setItem('rudra_cloudinary_preset', cloudPresetInput.trim());
+    const cleanedCloud = cloudNameInput.replace(/\s*\([^)]*\)/g, '').trim();
+    const cleanedPreset = cloudPresetInput.trim();
+    if (!cleanedCloud || !cleanedPreset) return;
+    localStorage.setItem('rudra_cloudinary_cloud', cleanedCloud);
+    localStorage.setItem('rudra_cloudinary_preset', cleanedPreset);
+    setCloudNameInput(cleanedCloud);
+    setCloudPresetInput(cleanedPreset);
     setCloudReady(true);
     setShowCloudSetup(false);
     setVideoUploadError('');
@@ -853,7 +857,7 @@ export default function AdminDashboardPage() {
                     )}
                   </div>
                   <p className="text-slate-400 leading-relaxed">
-                    In Cloudinary Dashboard → Settings → Upload → Add unsigned Upload Preset, then enter below (or set <code className="text-slate-200">NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME</code> &amp; <code className="text-slate-200">NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET</code> in Vercel).
+                    In Cloudinary Dashboard → Settings → Upload → Add unsigned Upload Preset, then enter below (or set <code className="text-slate-200">NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME</code> &amp; <code className="text-slate-200">NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET</code> in Vercel). Use exact Cloud Name (e.g. <code className="text-slate-200">ebkatouf</code>, without <code className="text-slate-200">(Test)</code>). Videos up to 100 MB &amp; all property photos upload automatically.
                   </p>
                   <div className="grid grid-cols-2 gap-2">
                     <input

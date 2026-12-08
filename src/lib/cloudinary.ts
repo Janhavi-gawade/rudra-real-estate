@@ -3,17 +3,27 @@ export interface CloudinaryUploadResult {
   resourceType: 'image' | 'video' | 'raw' | string;
 }
 
+const CLOUDINARY_FREE_MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB
+const CLOUDINARY_FREE_MAX_VIDEO_BYTES = 100 * 1024 * 1024; // 100 MB
+const CHUNK_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB chunks (>= 5 MB required by Cloudinary)
+
+function sanitizeCloudName(raw: string): string {
+  return raw
+    .replace(/\s*\([^)]*\)/g, '') // Strip "(Test)" if copied from dashboard dropdown
+    .trim();
+}
+
 export function getCloudinaryConfig(): { cloudName: string; uploadPreset: string } {
-  const envCloud = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME?.trim() || '';
-  const envPreset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET?.trim() || '';
+  const envCloud = sanitizeCloudName(process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || '');
+  const envPreset = (process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || '').trim();
 
   if (envCloud && envPreset) {
     return { cloudName: envCloud, uploadPreset: envPreset };
   }
 
   if (typeof window !== 'undefined') {
-    const savedCloud = localStorage.getItem('rudra_cloudinary_cloud')?.trim() || '';
-    const savedPreset = localStorage.getItem('rudra_cloudinary_preset')?.trim() || '';
+    const savedCloud = sanitizeCloudName(localStorage.getItem('rudra_cloudinary_cloud') || '');
+    const savedPreset = (localStorage.getItem('rudra_cloudinary_preset') || '').trim();
     if (savedCloud && savedPreset) {
       return { cloudName: savedCloud, uploadPreset: savedPreset };
     }
@@ -49,55 +59,96 @@ function formatDeliveryUrl(secureUrl: string, resourceType: string): string {
 }
 
 /**
- * Uploads directly from the browser to Cloudinary, bypassing Vercel's 4.5 MB serverless payload limit
- * and supporting progress callbacks up to 100 MB (free tier).
+ * Compresses large property images (> 1.5 MB) in-browser before uploading
+ * so property uploads finish quickly and always stay well within Cloudinary's 10 MB image cap.
  */
-export function uploadToCloudinary(
-  file: File,
-  onProgress?: (percent: number) => void
-): Promise<CloudinaryUploadResult> {
-  return new Promise((resolve, reject) => {
-    const { cloudName, uploadPreset } = getCloudinaryConfig();
+async function compressImageIfNeeded(file: File): Promise<File> {
+  if (!file.type.startsWith('image/') || file.size <= 1.5 * 1024 * 1024) {
+    return file;
+  }
 
-    if (!cloudName || !uploadPreset) {
-      reject(
-        new Error(
-          'Cloudinary is not configured yet. Set NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME and NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET.'
-        )
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    const objectUrl = URL.createObjectURL(file);
+
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      const maxDim = 2000;
+      let { width, height } = img;
+
+      if (width > maxDim || height > maxDim) {
+        if (width >= height) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        resolve(file);
+        return;
+      }
+
+      ctx.drawImage(img, 0, 0, width, height);
+      canvas.toBlob(
+        (blob) => {
+          if (!blob || blob.size >= file.size) {
+            resolve(file);
+            return;
+          }
+          const cleanName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+          resolve(new File([blob], cleanName, { type: 'image/jpeg' }));
+        },
+        'image/jpeg',
+        0.88
       );
-      return;
-    }
+    };
 
-    const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/auto/upload`;
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('upload_preset', uploadPreset);
-    formData.append('folder', 'rudra-real-estate');
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(file);
+    };
 
+    img.src = objectUrl;
+  });
+}
+
+function sendXhrChunk(
+  endpoint: string,
+  formData: FormData,
+  headers: Record<string, string>,
+  onChunkProgress: (loadedRatio: number) => void
+): Promise<any> {
+  return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', endpoint, true);
 
+    Object.entries(headers).forEach(([k, v]) => {
+      xhr.setRequestHeader(k, v);
+    });
+
     xhr.upload.onprogress = (event) => {
-      if (event.lengthComputable && onProgress) {
-        const pct = Math.min(99, Math.round((event.loaded / event.total) * 100));
-        onProgress(pct);
+      if (event.lengthComputable && event.total > 0) {
+        onChunkProgress(event.loaded / event.total);
       }
     };
 
     xhr.onload = () => {
       try {
         const data = JSON.parse(xhr.responseText || '{}');
-        if (xhr.status >= 200 && xhr.status < 300 && data.secure_url) {
-          if (onProgress) onProgress(100);
-          resolve({
-            url: formatDeliveryUrl(data.secure_url, data.resource_type),
-            resourceType: data.resource_type,
-          });
+        if (xhr.status >= 200 && xhr.status < 300) {
+          resolve(data);
         } else {
           reject(
             new Error(
               data?.error?.message ||
-                `Cloudinary upload failed (HTTP ${xhr.status}). Check your Cloud Name and Unsigned Upload Preset.`
+                `Cloudinary rejected the upload (HTTP ${xhr.status}). Ensure your Cloud Name is exact and the preset Signing Mode is set to Unsigned.`
             )
           );
         }
@@ -107,9 +158,114 @@ export function uploadToCloudinary(
     };
 
     xhr.onerror = () => {
-      reject(new Error('Network error while uploading directly to Cloudinary.'));
+      reject(
+        new Error(
+          'Connection blocked or rejected by Cloudinary. Double-check your Cloud Name (e.g. "ebkatouf", without "(Test)"), ensure your Upload Preset is set to "Unsigned", and confirm file size is under 100 MB.'
+        )
+      );
     };
 
     xhr.send(formData);
   });
+}
+
+/**
+ * Uploads images or videos directly from the browser to Cloudinary.
+ * - Does NOT send `folder` param (compatible with Cloudinary Dynamic Folders unsigned presets)
+ * - Auto-compresses large property photos in-browser
+ * - Uses reliable 10 MB chunked upload (`X-Unique-Upload-Id` + `Content-Range`) for videos > 20 MB
+ */
+export async function uploadToCloudinary(
+  rawFile: File,
+  onProgress?: (percent: number) => void
+): Promise<CloudinaryUploadResult> {
+  const { cloudName, uploadPreset } = getCloudinaryConfig();
+
+  if (!cloudName || !uploadPreset) {
+    throw new Error(
+      'Cloudinary is not configured yet. Enter your Cloud Name and Unsigned Preset Name first.'
+    );
+  }
+
+  const isVideo = rawFile.type.startsWith('video/') || /\.(mp4|mov|webm|avi|mkv)$/i.test(rawFile.name);
+  const file = isVideo ? rawFile : await compressImageIfNeeded(rawFile);
+
+  if (isVideo && file.size > CLOUDINARY_FREE_MAX_VIDEO_BYTES) {
+    const mb = (file.size / (1024 * 1024)).toFixed(1);
+    throw new Error(
+      `"${file.name}" is ${mb} MB. Cloudinary Free Tier allows up to 100 MB per video. Compress or record in 1080p/720p MP4 under 100 MB, then upload again.`
+    );
+  }
+
+  if (!isVideo && file.size > CLOUDINARY_FREE_MAX_IMAGE_BYTES) {
+    const mb = (file.size / (1024 * 1024)).toFixed(1);
+    throw new Error(
+      `"${file.name}" is ${mb} MB. Maximum image size is 10 MB.`
+    );
+  }
+
+  const resourceSegment = isVideo ? 'video' : 'image';
+  const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/${resourceSegment}/upload`;
+
+  // Use reliable single-request upload for <= 20 MB, and chunked upload for 20 MB - 100 MB
+  if (file.size <= 20 * 1024 * 1024) {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', uploadPreset);
+
+    const data = await sendXhrChunk(endpoint, formData, {}, (ratio) => {
+      if (onProgress) onProgress(Math.min(99, Math.round(ratio * 100)));
+    });
+
+    if (!data?.secure_url) {
+      throw new Error('Cloudinary did not return a valid file URL.');
+    }
+
+    if (onProgress) onProgress(100);
+    return {
+      url: formatDeliveryUrl(data.secure_url, data.resource_type || resourceSegment),
+      resourceType: data.resource_type || resourceSegment,
+    };
+  }
+
+  // Chunked upload for 20 MB - 100 MB files
+  const totalChunks = Math.ceil(file.size / CHUNK_SIZE_BYTES);
+  const uniqueUploadId = `rudra-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  let finalData: any = null;
+
+  for (let i = 0; i < totalChunks; i++) {
+    const start = i * CHUNK_SIZE_BYTES;
+    const end = Math.min(start + CHUNK_SIZE_BYTES, file.size);
+    const chunkBlob = file.slice(start, end);
+
+    const formData = new FormData();
+    formData.append('file', chunkBlob, file.name);
+    formData.append('upload_preset', uploadPreset);
+
+    const contentRange = `bytes ${start}-${end - 1}/${file.size}`;
+    finalData = await sendXhrChunk(
+      endpoint,
+      formData,
+      {
+        'X-Unique-Upload-Id': uniqueUploadId,
+        'Content-Range': contentRange,
+      },
+      (chunkRatio) => {
+        if (onProgress) {
+          const overall = ((i + chunkRatio) / totalChunks) * 100;
+          onProgress(Math.min(99, Math.round(overall)));
+        }
+      }
+    );
+  }
+
+  if (!finalData?.secure_url) {
+    throw new Error('Chunked upload finished without a valid file URL.');
+  }
+
+  if (onProgress) onProgress(100);
+  return {
+    url: formatDeliveryUrl(finalData.secure_url, finalData.resource_type || resourceSegment),
+    resourceType: finalData.resource_type || resourceSegment,
+  };
 }
